@@ -1,0 +1,193 @@
+{
+  "stand": "2026-12-16",
+  "titel": "KI-Reifegrad-Check: Wie bereit ist Ihre Organisation?",
+  "fragen": [
+    {
+      "id": "q1",
+      "dim": "strategie",
+      "frage": "Wofür soll KI bei Ihnen eingesetzt werden?",
+      "antworten": [
+        "Das ist noch völlig offen",
+        "Es gibt erste Ideen",
+        "Wir haben konkrete Anwendungsfälle",
+        "Anwendungsfälle sind priorisiert und ihr Nutzen ist bewertet"
+      ]
+    },
+    {
+      "id": "q2",
+      "dim": "strategie",
+      "frage": "Wer verantwortet das Thema KI?",
+      "antworten": [
+        "Niemand",
+        "Einzelne Interessierte, nebenbei",
+        "Eine benannte Person",
+        "Die Leitung – mit Auftrag und Budget"
+      ]
+    },
+    {
+      "id": "q3",
+      "dim": "daten",
+      "frage": "Wie gut sind Ihre Daten und Dokumente auffindbar und geordnet?",
+      "antworten": [
+        "Verstreut und schwer zu finden",
+        "Teilweise geordnet",
+        "Überwiegend strukturiert abgelegt",
+        "Strukturiert, gepflegt und mit klaren Zuständigkeiten"
+      ]
+    },
+    {
+      "id": "q4",
+      "dim": "daten",
+      "frage": "Wissen Sie, welche Daten welchen Schutzbedarf haben?",
+      "antworten": [
+        "Nein",
+        "Grob",
+        "Für wichtige Bereiche festgelegt",
+        "Vollständig festgelegt und dokumentiert"
+      ]
+    },
+    {
+      "id": "q5",
+      "dim": "sicherheit",
+      "frage": "Gibt es Regeln, welche KI-Dienste mit welchen Daten genutzt werden dürfen?",
+      "antworten": [
+        "Nein",
+        "Nur mündliche Absprachen",
+        "Eine schriftliche Richtlinie",
+        "Eine Richtlinie, die auch technisch durchgesetzt wird"
+      ]
+    },
+    {
+      "id": "q6",
+      "dim": "sicherheit",
+      "frage": "Nutzen Mitarbeitende KI-Dienste bereits auf eigene Faust?",
+      "antworten": [
+        "Weiß ich nicht",
+        "Ja, verbreitet",
+        "Vereinzelt – wir regeln das gerade",
+        "Nein, nur freigegebene Werkzeuge"
+      ]
+    },
+    {
+      "id": "q7",
+      "dim": "sicherheit",
+      "frage": "Wie ist Ihre Informationssicherheit organisiert?",
+      "antworten": [
+        "Kaum geregelt",
+        "Erste Maßnahmen, kein System",
+        "Ein Sicherheitsmanagement ist im Aufbau",
+        "Sicherheitsmanagement etabliert, z. B. nach BSI-Grundschutz oder ISO 27001"
+      ]
+    },
+    {
+      "id": "q8",
+      "dim": "menschen",
+      "frage": "Wie steht es um die KI-Kompetenz Ihrer Mitarbeitenden?",
+      "antworten": [
+        "Keine Schulungen",
+        "Einzelne bringen sich selbst etwas bei",
+        "Grundschulung geplant oder teilweise erfolgt",
+        "Alle Nutzenden sind geschult, regelmäßig aufgefrischt"
+      ]
+    },
+    {
+      "id": "q9",
+      "dim": "technik",
+      "frage": "Wie weit ist die Entscheidung, wo Ihre KI läuft?",
+      "antworten": [
+        "Darüber haben wir nicht nachgedacht",
+        "Erste Überlegungen, noch offen",
+        "Möglichkeiten geprüft: Cloud, eigener Betrieb oder beides",
+        "Das Betriebsmodell ist entschieden, ob Cloud, eigener Betrieb oder Mischform"
+      ]
+    },
+    {
+      "id": "q10",
+      "dim": "technik",
+      "frage": "Welche praktischen Erfahrungen gibt es?",
+      "antworten": [
+        "Keine",
+        "Ausprobieren auf eigene Faust",
+        "Ein Pilot mit Testdaten",
+        "Ein Pilot mit echten Daten, ausgewertet"
+      ]
+    }
+  ],
+  "dimensionen": [
+    {
+      "id": "strategie",
+      "titel": "Strategie & Verantwortung",
+      "tipp": "Legen Sie fest, wer das Thema verantwortet, und wählen Sie zwei, drei Anwendungsfälle mit messbarem Nutzen aus. Ohne Ziel wird KI zum Spielzeug."
+    },
+    {
+      "id": "daten",
+      "titel": "Daten",
+      "tipp": "KI ist nur so gut wie die Daten, auf die sie zugreift. Ordnen Sie die wichtigsten Dokumentenbestände und legen Sie den Schutzbedarf fest – das entscheidet später auch über das Betriebsmodell."
+    },
+    {
+      "id": "sicherheit",
+      "titel": "Sicherheit & Regeln",
+      "tipp": "Schaffen Sie zuerst klare Regeln: Welche KI-Dienste sind erlaubt, mit welchen Daten? Eine kurze Richtlinie und ein freigegebenes Werkzeug verhindern, dass Daten unkontrolliert abfließen."
+    },
+    {
+      "id": "menschen",
+      "titel": "Menschen & Kompetenz",
+      "tipp": "Der EU AI Act verpflichtet Organisationen, die KI einsetzen, die KI-Kompetenz ihrer Mitarbeitenden zu fördern (Art. 4). Grundlagenkurse und eine kurze Einweisung in Ihre eigenen Regeln sind der schnellste Hebel – für Nutzen und Pflicht zugleich."
+    },
+    {
+      "id": "technik",
+      "titel": "Technik & Erfahrung",
+      "tipp": "Sammeln Sie praktische Erfahrung in einem kleinen, abgeschotteten Pilot mit echten Anwendungsfällen. So entscheiden Sie das Betriebsmodell auf Basis von Fakten statt Prospekten."
+    }
+  ],
+  "stufen": [
+    {
+      "titel": "Stufe 1: Am Anfang",
+      "text": "KI ist bei Ihnen noch kein geplantes Thema. Das ist eine gute Ausgangslage – Sie können es von Beginn an richtig aufsetzen.",
+      "naechster": "Bestandsaufnahme: Ziele klären, lohnende Anwendungsfälle finden, Regeln aufstellen."
+    },
+    {
+      "titel": "Stufe 2: Erste Schritte",
+      "text": "Es gibt Interesse und erste Ansätze, aber noch kein tragfähiges Fundament aus Zielen, Regeln und Verantwortung.",
+      "naechster": "Bestandsaufnahme und KI-Richtlinie: Anwendungsfälle priorisieren, Schutzbedarf festlegen, Nutzung regeln."
+    },
+    {
+      "titel": "Stufe 3: Auf dem Weg",
+      "text": "Wichtige Grundlagen sind gelegt. Jetzt geht es darum, aus Ideen belastbare Ergebnisse zu machen.",
+      "naechster": "Konzept und Pilot: Betriebsmodell entscheiden und einen abgeschotteten Pilot mit echten Daten durchführen."
+    },
+    {
+      "titel": "Stufe 4: Fortgeschritten",
+      "text": "Ihre Organisation ist gut aufgestellt. Der Fokus verschiebt sich auf sicheren Betrieb und Ausbau.",
+      "naechster": "Einführung und Härtung: Schutzlinien nachweisen, Agenten mit Leitplanken versehen, Betrieb verstetigen."
+    }
+  ],
+  "schattenKi": {
+    "titel": "Achtung: Schatten-KI",
+    "text": "Ohne Regeln und mit verbreiteter Nutzung auf eigene Faust fließen sehr wahrscheinlich schon heute interne Daten zu externen KI-Diensten. Das sollten Sie zuerst angehen.",
+    "naechster": "Zuerst Regeln: eine kurze KI-Richtlinie und ein freigegebenes Werkzeug. Danach Konzept und Pilot."
+  },
+  "hebelTitel": "Größter Hebel:",
+  "kompetenzTitel": "Pflicht: KI-Kompetenz",
+  "kurse": {
+    "einleitung": "Kostenloser Einstieg beim KI-Campus des Stifterverbandes: ",
+    "links": [
+      {
+        "titel": "„Einführung in die KI“",
+        "url": "https://ki-campus.org/lernangebote/kurse/einfuehrung-die-ki"
+      },
+      {
+        "titel": "„EU AI Act Essentials“",
+        "url": "https://ki-campus.org/lernangebote/kurse/eu-ai-act-essentials"
+      }
+    ]
+  },
+  "schutzbedarf": "Haben Ihre Daten hohen Schutzbedarf, etwa in einer Behörde oder bei einem Betreiber kritischer Infrastruktur, sollten die Bereiche „Daten“ und „Sicherheit & Regeln“ stehen, bevor die Nutzung ausgebaut wird. Werten Sie niedrige Werte dort strenger als die Gesamtpunktzahl. Fehlen Regeln, während Mitarbeitende KI bereits auf eigene Faust nutzen, zeigt der Check unabhängig von der Punktzahl höchstens Stufe 3 und einen Warnhinweis.",
+  "hinweis": "Der Check ist eine vereinfachte Orientierung und ersetzt keine Bestandsaufnahme.",
+  "quellen": [
+    {
+      "titel": "Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 KI-Kompetenz, EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj?locale=DE"
+    }
+  ]
+}
