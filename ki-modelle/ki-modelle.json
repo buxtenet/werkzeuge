@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-11",
+  "stand": "2026-12-16",
   "klassen": [
     {
       "id": "arbeitsplatz",
@@ -51,7 +51,7 @@
           "url": "https://ai.google.dev/gemma/docs/core/model_card_4"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "gpt-oss-20b",
@@ -81,7 +81,7 @@
           "url": "https://openai.com/index/gpt-oss-model-card"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "qwen-4-35b-a3b",
@@ -111,7 +111,7 @@
           "url": "https://huggingface.co/blog/qwen4"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "gpt-oss-120b",
@@ -137,7 +137,7 @@
           "url": "https://huggingface.co/openai/gpt-oss-120b"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "mistral-small-4",
@@ -151,7 +151,7 @@
       "bedarfBasis": "berechnet, 4 Bit",
       "eingabe": "Text, Bild",
       "deutsch": "genannt",
-      "deutschHinweis": "Deutsch laut Modellbibliothek eines Drittanbieters; Mistral selbst nennt das Modell mehrsprachig.",
+      "deutschHinweis": "Deutsch steht ausdrücklich in der Sprachliste der Modellkarte.",
       "lizenz": "Apache 2.0",
       "lizenzArt": "frei",
       "lizenzHinweis": "",
@@ -167,11 +167,11 @@
           "url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03.md"
         },
         {
-          "titel": "Vast.ai: Modellbibliothek Mistral Small 4 (Sprachen, ergänzend)",
-          "url": "https://vast.ai/model/mistral-small-4-119b-2603"
+          "titel": "Mistral AI: Modellkarte Mistral Small 4 (Sprachen, Hugging Face)",
+          "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "apertus-70b",
@@ -201,7 +201,7 @@
           "url": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "glm-5-3-flash",
@@ -227,17 +227,17 @@
           "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "deepseek-v4-1-flash",
-      "name": "DeepSeek-V4.1-Flash",
+      "name": "DeepSeek-V4.1-Flash-1214",
       "anbieter": "DeepSeek",
       "sitz": "China",
-      "veroeffentlicht": "2026-09",
-      "parameter": "552 Mrd. (8 bis 16 Mrd. aktiv)",
-      "parameterMrd": 552,
-      "bedarfGb": 304,
+      "veroeffentlicht": "2026-09; Fassung 1214 seit 2026-12",
+      "parameter": "763 Mrd. gesamt, davon 552 Mrd. Kernmodell (8 bis 16 Mrd. aktiv)",
+      "parameterMrd": 763,
+      "bedarfGb": 420,
       "bedarfBasis": "berechnet, 4 Bit",
       "eingabe": "Text, Bild",
       "deutsch": "nicht ausdrücklich genannt",
@@ -246,18 +246,22 @@
       "lizenzArt": "frei",
       "lizenzHinweis": "",
       "staerken": "Lange Dokumente, Programmieren, Agenten",
-      "download": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "download": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "quellen": [
         {
-          "titel": "DeepSeek: DeepSeek-V4.1-Flash (Ankündigung)",
-          "url": "https://api-docs.deepseek.com/news/news260910"
+          "titel": "DeepSeek: DeepSeek-V4.1-Flash-1214 auf Hugging Face (Parameter gesamt, Lizenz)",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
         },
         {
-          "titel": "NVIDIA: Modellkarte DeepSeek-V4.1-Flash (Parameter, Lizenz)",
-          "url": "https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash/modelcard"
+          "titel": "DeepSeek: Änderungsprotokoll, Eintrag vom 14. Dezember 2026",
+          "url": "https://api-docs.deepseek.com/updates/"
+        },
+        {
+          "titel": "DeepSeek: DeepSeek-V4.1-Flash, technischer Bericht (Kernmodell, aktive Parameter)",
+          "url": "https://arxiv.org/html/2609.19969v1"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "glm-5-3",
@@ -291,7 +295,7 @@
           "url": "https://thenewstack.io/zai-glm-weights-license/"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "mistral-large-4",
@@ -305,7 +309,7 @@
       "bedarfBasis": "Dateigröße der 4-Bit-Fassung",
       "eingabe": "Text, Bild",
       "deutsch": "genannt",
-      "deutschHinweis": "Laut Mistral alle Amtssprachen der EU (Angabe aus Drittquelle).",
+      "deutschHinweis": "Laut Modellkarte über 160 Sprachen, darunter alle Amtssprachen der EU.",
       "lizenz": "Mistral Ecosystem Open-Weight License",
       "lizenzArt": "auflagen",
       "lizenzHinweis": "Abgewandelte MIT-Lizenz. Eigene Nutzung und Einbau in eigene Produkte frei; wer das Modell als Dienst für Dritte weiterverkauft, braucht eine eigene Vereinbarung.",
@@ -315,6 +319,10 @@
         {
           "titel": "Mistral AI: Ankündigung der offenen Gewichte von Mistral Large 4",
           "url": "https://mistral.ai/news/mistral-large-4-oss/"
+        },
+        {
+          "titel": "Mistral AI: Modellkarte Mistral Large 4 (Sprachen, Lizenz, Hugging Face)",
+          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
         },
         {
           "titel": "NVIDIA: Modellkarte Mistral Large 4",
@@ -329,7 +337,7 @@
           "url": "https://sysart.consulting/insights/best-open-weight-llms-2026/"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "amazon-ergo",
@@ -346,7 +354,7 @@
       "deutschHinweis": "Die Modellkarte nennt Englisch.",
       "lizenz": "Amazon Ergo Open-Weights License",
       "lizenzArt": "auflagen",
-      "lizenzHinweis": "Kostenlos, kommerzielle Nutzung erlaubt; die Nutzungsrichtlinie von Amazon ist einzuhalten.",
+      "lizenzHinweis": "Kostenlos, kommerzielle Nutzung erlaubt; die Nutzungsrichtlinie von Amazon ist einzuhalten. Wer KI-Modelle als Dienst für Dritte anbietet und mehr als 20 Mio. US-Dollar Umsatz in zwölf Monaten hat, braucht eine eigene Vereinbarung mit Amazon. Eigene Nutzung ist davon nicht betroffen.",
       "staerken": "Programmieren, Agenten",
       "beitrag": "amazon-ergo-offene-gewichte",
       "download": "https://huggingface.co/Amazon-FMR/Ergo",
@@ -354,9 +362,13 @@
         {
           "titel": "Amazon: Modellkarte Amazon Ergo (Hugging Face)",
           "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
+          "titel": "AI Realist: Amazon-Ergo-Lizenz, Abschnitt 3 (ergänzend)",
+          "url": "https://www.airealist.ai/p/amazon-ergo-license-bedrock-clause"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "muse-spark-open",
@@ -370,7 +382,7 @@
       "bedarfBasis": "Anbieterangabe, 4-Bit-Fassung",
       "eingabe": "Text, Bild, Video, Audio",
       "deutsch": "nicht ausdrücklich genannt",
-      "deutschHinweis": "Trainiert auf über 100 Sprachen (Angabe aus Drittquelle).",
+      "deutschHinweis": "Laut Modellkarte trainiert auf Daten aus über 100 Sprachen.",
       "lizenz": "Muse Model License",
       "lizenzArt": "auflagen",
       "lizenzHinweis": "Produkte müssen den Hinweis „Built with Muse Spark Open“ zeigen. Wer KI-Modelle als Dienst für Dritte anbietet und mehr als 20 Mio. US-Dollar Umsatz in zwölf Monaten hat, braucht eine eigene Vereinbarung mit Meta. Die Nutzungsrichtlinie der Lizenz schließt unter anderem militärische und nukleare Anwendungen, Spionage, Vorhaben unter den US-Rüstungsexportregeln (ITAR) sowie den Betrieb kritischer Infrastruktur, von Verkehrstechnik und schweren Maschinen aus.",
@@ -386,11 +398,11 @@
           "url": "https://thenewstack.io/meta-muse-spark-open/"
         },
         {
-          "titel": "Yotta Labs: Speicherbedarf laut Modellkarte (ergänzend)",
-          "url": "https://www.yottalabs.ai/post/muse-spark-open-hardware-requirements-gpu-memory"
+          "titel": "Meta: Modellkarte Muse Spark Open (Speicherbedarf, Sprachen, Hugging Face)",
+          "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "kimi-k3-1-pro",
@@ -409,11 +421,11 @@
       "lizenzArt": "auflagen",
       "lizenzHinweis": "Eigene Lizenz im Stil von MIT; Auflagen nur für große Anbieter von KI-Diensten und sehr große Anwendungen.",
       "staerken": "Spitzenleistung bei Agenten und Programmieren",
-      "download": "https://huggingface.co/moonshotai/Kimi-K3.1-PRO",
+      "download": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "quellen": [
         {
           "titel": "Moonshot AI: Kimi-K3.1-Pro auf Hugging Face",
-          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-PRO"
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
         },
         {
           "titel": "NVIDIA: Modellkarte Kimi K3 (Parameter)",
@@ -424,7 +436,7 @@
           "url": "https://simonwillison.net/2026/jul/27/kimi-k3"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     }
   ],
   "spezialAufgaben": [
@@ -477,7 +489,7 @@
           "url": "https://raw.githubusercontent.com/openai/whisper/main/model-card.md"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "voxtral-mini-realtime",
@@ -506,7 +518,7 @@
           "url": "https://arxiv.org/abs/2602.11298"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "cohere-transcribe-2",
@@ -516,8 +528,8 @@
       "sitz": "Kanada",
       "veroeffentlicht": "2026-12",
       "parameter": "2 Mrd.; auch als Nano mit 0,45 Mrd.",
-      "dateiGb": 4,
-      "dateiBasis": "berechnet, 16 Bit",
+      "dateiGb": 4.3,
+      "dateiBasis": "Modelldatei laut Repository",
       "einsatz": "Spracherkennung für Mitschriften und Diktate; laut Anbieter mit Zeitstempeln je Wort und automatischer Erkennung der gesprochenen Sprache",
       "deutsch": "genannt",
       "deutschHinweis": "14 Sprachen; Deutsch steht ausdrücklich in der Sprachliste des Anbieters.",
@@ -531,40 +543,40 @@
           "url": "https://docs.cohere.com/docs/transcribe"
         },
         {
-          "titel": "Cohere: Modellkarte cohere-transcribe-03-2026 mit Hinweis auf Version 2.0 (Hugging Face)",
-          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+          "titel": "Cohere: Modellkarte Cohere Transcribe 2 (Hugging Face)",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "paddleocr-vl",
       "aufgabe": "dokumente",
-      "name": "PaddleOCR-VL-1.5",
+      "name": "PaddleOCR-VL-1.6",
       "anbieter": "Baidu (PaddlePaddle)",
       "sitz": "China",
-      "veroeffentlicht": "2026-01",
+      "veroeffentlicht": "2026-05",
       "parameter": "0,9 Mrd.",
-      "dateiGb": 2,
-      "dateiBasis": "berechnet, 16 Bit",
+      "dateiGb": 1.9,
+      "dateiBasis": "Modelldatei laut Repository",
       "einsatz": "Liest Scans und Fotos von Dokumenten mit Tabellen, Formeln und Stempeln und gibt strukturierten Text aus",
       "deutsch": "nicht ausdrücklich genannt",
       "deutschHinweis": "Laut Modellkarte mehrsprachig, ohne Liste der Sprachen.",
       "lizenz": "Apache 2.0",
       "lizenzArt": "frei",
       "lizenzHinweis": "",
-      "download": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5",
+      "download": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
       "quellen": [
         {
-          "titel": "PaddlePaddle: Modellkarte PaddleOCR-VL-1.5 (Hugging Face)",
-          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5"
+          "titel": "PaddlePaddle: Modellkarte PaddleOCR-VL-1.6 (Hugging Face)",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6"
         },
         {
-          "titel": "Baidu: PaddleOCR-VL-1.5, technischer Bericht (arXiv)",
-          "url": "https://arxiv.org/abs/2601.21957"
+          "titel": "Baidu: PaddleOCR-VL-1.6, technischer Bericht (Hugging Face Papers)",
+          "url": "https://huggingface.co/papers/2606.03264"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "bge-m3",
@@ -589,7 +601,7 @@
           "url": "https://huggingface.co/BAAI/bge-m3"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "qwen3-embedding",
@@ -618,7 +630,7 @@
           "url": "https://arxiv.org/abs/2506.05176"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "translategemma",
@@ -647,7 +659,7 @@
           "url": "https://huggingface.co/google/translategemma-27b-it"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     },
     {
       "id": "eurollm-22b",
@@ -676,7 +688,7 @@
           "url": "https://osai-index.eu/model/eurollm"
         }
       ],
-      "geprueft": "2026-12-11"
+      "geprueft": "2026-12-16"
     }
   ]
 }
