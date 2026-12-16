@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fördermittel-Check: Welche Förderung kommt für Ihr Vorhaben in Frage?</title>
+<meta name="description" content="Welche Programme von Bund und Ländern Beratung, IT-Sicherheit, Digitalisierung und KI in kleinen und mittleren Unternehmen bezuschussen. Läuft vollständig im Browser." />
+<style>
+  :root { --navy: #0b1f35; --navy-600: #1d4f7a; --navy-50: #eef3f8; --amber: #c98a12; --ink: #1d2733; --ink-soft: #55606d; --line: #d5dde6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; background: #fff; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+  h1 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.9rem; line-height: 1.2; margin: 0 0 .6rem; }
+  .lead { color: var(--ink-soft); margin: 0 0 2rem; }
+  form { display: grid; gap: 1.4rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem 1.4rem 1rem; margin: 0; }
+  legend { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.15rem; color: var(--navy); padding: 0 .4rem; }
+  .hint { color: var(--ink-soft); font-size: .95rem; margin: .2rem 0 .6rem; }
+  .opt { display: flex; gap: .8rem; align-items: flex-start; padding: .55rem .4rem; border-radius: 6px; cursor: pointer; }
+  .opt:hover { background: var(--navy-50); }
+  .opt input { margin-top: .35rem; accent-color: var(--navy-600); }
+  .opt small { color: var(--ink-soft); font-size: .92rem; }
+  button { justify-self: start; font: inherit; font-weight: 600; color: #fff; background: var(--navy-600); border: 0; border-radius: 6px; padding: .75rem 1.4rem; cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--navy); }
+  .result { margin-top: 2.5rem; padding: 1.6rem; border: 2px solid var(--navy-600); border-radius: 6px; background: var(--navy-50); }
+  .result h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.5rem; margin: .2rem 0 .8rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--amber); font-weight: 700; margin: 0; }
+  .note { color: var(--ink-soft); font-size: .92rem; margin-top: 2rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; font-size: .9rem; color: var(--ink-soft); }
+  a { color: var(--navy-600); }
+  [tabindex="-1"]:focus { outline: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f1720; color: #e4e9ef; }
+    h1, legend, .result h2 { color: #f1f4f7; }
+    fieldset, footer { border-color: #2c3a4a; }
+    .opt:hover, .result { background: #16212d; }
+    .hint, .opt small, .note, footer, .lead { color: #a9b4c0; }
+    a { color: #8fb8e0; }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  select { font: inherit; padding: .5rem; width: 100%; max-width: 24rem; }
+  .stand { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 0 0 1.5rem; }
+  .veraltet { border: 2px solid var(--amber); border-radius: 6px; padding: .8rem 1rem; margin: 0 0 1.5rem; font-weight: 600; }
+  .warn { border-left: 4px solid var(--navy-600); padding-left: .8rem; font-weight: 600; }
+  .prog { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .prog-kopf { display: flex; gap: .8rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+  .prog h3 { font-size: 1.1rem; margin: 0; }
+  .prog-gebiet { color: var(--ink-soft); margin: .2rem 0 .6rem; }
+  .prog dl { display: grid; grid-template-columns: 7rem 1fr; gap: .35rem 1rem; margin: 0; }
+  .prog dt { font-weight: 600; }
+  .prog dd { margin: 0; }
+  .prog-quelle { margin: .7rem 0 0; font-size: .92rem; }
+  .badge { font-size: .82rem; padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; background: #f9eeda; }
+  .badge--offen { background: #e5f4e4; }
+  @media (max-width: 560px) { .prog dl { grid-template-columns: 1fr; } }
+  @media (prefers-color-scheme: dark) { .prog { background: #0f1720; border-color: #2c3a4a; } .badge { color: #1d2733; } .stand { border-color: #2c3a4a; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fördermittel-Check: Welche Förderung kommt für Ihr Vorhaben in Frage?</h1>
+  <p class="lead">Sechs Fragen, zwei Minuten. Die Auswertung läuft vollständig in Ihrem Browser, es werden keine Daten übertragen.</p>
+  <p class="stand"><strong>Stand der Programmdaten: 06.12.2026.</strong> Förderprogramme ändern sich häufig. Die laufend gepflegte Fassung finden Sie auf <a href="https://www.buxtenet.de/wissen/foerdermittel-check/">buxtenet.de</a>.</p>
+  <p class="veraltet" id="veraltet" hidden>Diese Programmdaten sind älter als drei Monate. Programme können inzwischen geändert, ausgelaufen oder geschlossen sein. Bitte nutzen Sie die aktuelle Fassung auf <a href="https://www.buxtenet.de/wissen/foerdermittel-check/">buxtenet.de</a> oder prüfen Sie jede Angabe an der verlinkten Quelle.</p>
+  <p class="note"><strong>Wichtig vorab:</strong> Fast alle Programme fördern nur Vorhaben, die noch nicht begonnen haben. Schon die Beauftragung eines Dienstleisters gilt meist als Beginn. Stellen Sie den Antrag deshalb, bevor Sie einen Auftrag erteilen.</p>
+  <noscript><p class="note">Der Check wertet Ihre Antworten im Browser aus und benötigt dafür JavaScript.</p></noscript>
+  <form id="foerder" method="dialog">
+
+      <fieldset>
+        <legend>1. In welchem Bundesland liegt Ihr Unternehmen oder die betroffene Betriebsstätte?</legend>
+        <label for="land" class="sr-only">Bundesland</label>
+        <select id="land" name="land" required>
+          <option value="">Bitte wählen</option>
+          <option value="BW">Baden-Württemberg</option>
+          <option value="BY">Bayern</option>
+          <option value="BE">Berlin</option>
+          <option value="BB">Brandenburg</option>
+          <option value="HB">Bremen</option>
+          <option value="HH">Hamburg</option>
+          <option value="HE">Hessen</option>
+          <option value="MV">Mecklenburg-Vorpommern</option>
+          <option value="NI">Niedersachsen</option>
+          <option value="NW">Nordrhein-Westfalen</option>
+          <option value="RP">Rheinland-Pfalz</option>
+          <option value="SL">Saarland</option>
+          <option value="SN">Sachsen</option>
+          <option value="ST">Sachsen-Anhalt</option>
+          <option value="SH">Schleswig-Holstein</option>
+          <option value="TH">Thüringen</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Wie viele Beschäftigte hat Ihr Unternehmen?</legend>
+        <p class="hint">Gezählt wird nach der KMU-Definition der EU, also mit verbundenen Unternehmen. Viele Programme setzen zusätzlich Grenzen bei Umsatz oder Bilanzsumme.</p>
+        <label class="opt"><input type="radio" name="ma" value="9" required /> <span>Weniger als 10</span></label>
+        <label class="opt"><input type="radio" name="ma" value="49" /> <span>10 bis 49</span></label>
+        <label class="opt"><input type="radio" name="ma" value="249" /> <span>50 bis 249</span></label>
+        <label class="opt"><input type="radio" name="ma" value="250" /> <span>250 oder mehr</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Wie ist Ihr Unternehmen tätig?</legend>
+        <label class="opt"><input type="radio" name="taet" value="gewerblich" required /> <span>Gewerblich, einschließlich Handwerk und Handel</span></label>
+        <label class="opt"><input type="radio" name="taet" value="frei" /> <span>Freier Beruf</span></label>
+        <label class="opt"><input type="radio" name="taet" value="sonstig" /> <span>Verein, Kommune oder andere öffentliche Einrichtung</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Was haben Sie vor? Mehrfachauswahl möglich.</legend>
+        <label class="opt"><input type="checkbox" name="vorhaben" value="beratung" /> <span><strong>Beratung, Analyse oder Konzept</strong><br /><small>z. B. Bestandsaufnahme der IT-Sicherheit, NIS2-Prüfung, Sicherheitskonzept</small></span></label>
+        <label class="opt"><input type="checkbox" name="vorhaben" value="itsicherheit" /> <span><strong>IT-Sicherheit umsetzen</strong><br /><small>z. B. Datensicherung, Firewall, Virenschutz, Verschlüsselung</small></span></label>
+        <label class="opt"><input type="checkbox" name="vorhaben" value="digital" /> <span><strong>Abläufe digitalisieren</strong><br /><small>z. B. neue Software, digitale Prozesse, Schnittstellen</small></span></label>
+        <label class="opt"><input type="checkbox" name="vorhaben" value="ki" /> <span><strong>Künstliche Intelligenz einführen</strong></span></label>
+        <label class="opt"><input type="checkbox" name="vorhaben" value="schulung" /> <span><strong>Beschäftigte schulen</strong><br /><small>z. B. Sensibilisierung gegen Phishing, KI-Kompetenz</small></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Haben Sie für das Vorhaben schon einen Auftrag erteilt, verbindlich bestellt oder damit begonnen?</legend>
+        <label class="opt"><input type="radio" name="begonnen" value="nein" required /> <span>Nein</span></label>
+        <label class="opt"><input type="radio" name="begonnen" value="ja" /> <span>Ja</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Hat Ihr Unternehmen in den letzten drei Jahren andere staatliche Zuschüsse erhalten?</legend>
+        <label class="opt"><input type="radio" name="dm" value="nein" required /> <span>Nein</span></label>
+        <label class="opt"><input type="radio" name="dm" value="ja" /> <span>Ja</span></label>
+        <label class="opt"><input type="radio" name="dm" value="unsicher" /> <span>Weiß nicht</span></label>
+      </fieldset>
+
+    <div><button type="submit">Auswerten</button></div>
+    <p class="hint" id="foerder-missing" role="alert" hidden>Bitte beantworten Sie alle Fragen und wählen Sie mindestens ein Vorhaben.</p>
+  </form>
+
+  <div id="foerder-result" class="result" hidden>
+    <p class="eyebrow">Ihre erste Einschätzung</p>
+    <h2 id="foerder-title" tabindex="-1"></h2>
+    <p id="foerder-begonnen" class="warn" hidden>Sie haben schon beauftragt oder begonnen. Die meisten Programme schließen das aus. Prüfen Sie vor einem Antrag die Richtlinie, und beginnen Sie neue Teilvorhaben erst nach der Bewilligung.</p>
+    <p id="foerder-dm" hidden>Viele Zuschüsse sind sogenannte De-minimis-Beihilfen. Je Unternehmen dürfen sie zusammen höchstens 300.000 € betragen, gerechnet über die drei Jahre vor jeder neuen Bewilligung (<a href="https://eur-lex.europa.eu/eli/reg/2023/2831/oj/deu">Verordnung (EU) 2023/2831</a>). Halten Sie Ihre Bescheide der letzten drei Jahre für den Antrag bereit.</p>
+    <p>Reine Anschaffungen von Hardware wie Rechnern oder Servern sind in vielen Programmen nicht oder nur als Teil eines größeren Vorhabens förderfähig. Manche Programme setzen außerdem ein Mindestalter des Unternehmens voraus. Die Einzelheiten stehen in der jeweiligen Richtlinie.</p>
+    <div id="foerder-liste"></div>
+    <h3 id="foerder-frei-titel" hidden>Öffentliche Anlaufstellen</h3>
+    <ul id="foerder-frei"></ul>
+  </div>
+
+  <p class="note">Stand der Programmdaten: 06.12.2026. Der Check ist eine unverbindliche Orientierung und keine Förderzusage. Er berücksichtigt nur ausgewählte Programme zu Beratung, IT-Sicherheit, Digitalisierung und KI. Verbindlich sind allein die Richtlinien und die Entscheidung der Förderstelle; Mittel sind oft begrenzt, und Programme können kurzfristig schließen. Jede Angabe beruht auf der amtlichen Quelle, die im Ergebnis verlinkt ist.</p>
+
+  <footer>
+    Fördermittel-Check von <a href="https://www.buxtenet.de/">Buxtenet Systemhaus</a> · gepflegte Fassung: <a href="https://www.buxtenet.de/wissen/foerdermittel-check/">buxtenet.de/wissen/foerdermittel-check</a> · Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code unter MIT-Lizenz
+  </footer>
+</main>
+<script>
+// Auswertung des Fördermittel-Checks. Reine Funktion ohne Bezug zur Website:
+// dieselbe Datei nutzen die Seite /wissen/foerdermittel-check/ und das Open-Source-Paket.
+// Programme: src/data/foerderprogramme.json (gepflegt vom Förder-Radar), Texte: src/data/foerdermittel-check.json.
+
+/** Pflichtangaben; „vorhaben“ ist eine Liste mit mindestens einem Eintrag */
+const FRAGEN = ['land', 'ma', 'taet', 'vorhaben', 'begonnen', 'dm'];
+
+/**
+ * @param {{ land: string, ma: string|number, taet: string, vorhaben: string[], begonnen: string, dm: string }} a
+ * @param {{ programme: any[], kostenlos: any[] }} daten Inhalt von foerderprogramme.json
+ * @returns {{ programme: any[], kostenlos: any[], titel: 'eins'|'mehrere'|'gross'|'sonstig'|'keins',
+ *             begonnen: boolean, deMinimis: boolean } | null} null, wenn eine Angabe fehlt
+ */
+function auswerten(a, daten) {
+  const vorhaben = Array.isArray(a.vorhaben) ? a.vorhaben : [];
+  if (!a.land || !a.ma || !a.taet || !a.begonnen || !a.dm || vorhaben.length === 0) return null;
+  const ma = Number(a.ma);
+
+  // Landesprogramme vor Bundesprogrammen
+  const programme = daten.programme.filter((p) =>
+    (p.laender.includes('*') || p.laender.includes(a.land)) &&
+    ma <= p.maxBeschaeftigte &&
+    p.taetigkeit.includes(a.taet) &&
+    p.vorhaben.some((v) => vorhaben.includes(v))
+  ).sort((x, y) => Number(x.laender.includes('*')) - Number(y.laender.includes('*')));
+
+  const kostenlos = daten.kostenlos.filter((k) => k.vorhaben.some((v) => vorhaben.includes(v)));
+
+  let titel;
+  if (programme.length === 1) titel = 'eins';
+  else if (programme.length > 1) titel = 'mehrere';
+  else if (ma > 249) titel = 'gross';
+  else if (a.taet === 'sonstig') titel = 'sonstig';
+  else titel = 'keins';
+
+  return {
+    programme,
+    kostenlos,
+    titel,
+    begonnen: a.begonnen === 'ja',
+    // De-minimis betrifft wirtschaftlich tätige Unternehmen, nicht Vereine und öffentliche Einrichtungen
+    deMinimis: a.dm !== 'nein' && a.taet !== 'sonstig',
+  };
+}
+
+const DATEN = {"stand":"2026-12-06","programme":[{"id":"bafa-unternehmensberatung","name":"Förderung von Unternehmensberatungen für KMU (BAFA)","gebiet":"Bund","laender":["*"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich","frei"],"vorhaben":["beratung"],"hoehe":"50 % von höchstens 3.500 € Beratungskosten; in den neuen Ländern (ohne Berlin und Region Leipzig) sowie in den Regionen Lüneburg und Trier 80 %, höchstens 2.800 €","bedingung":"Antrag vor Beginn der Beratung, Beratung durch ein beim BAFA registriertes Beratungsunternehmen; ab 2027 Antrag über ELSTER oder BundID","hinweis":"","status":"offen","statusText":"Richtlinie bis 31.12.2028 verlängert, geänderte Bedingungen für Anträge ab 01.01.2027","quelle":{"titel":"BAFA: Förderung von Unternehmensberatungen für KMU","url":"https://www.bafa.de/unb"},"geprueft":"2026-12-06"},{"id":"mid-digitale-sicherheit","name":"MID-Digitale Sicherheit","gebiet":"Nordrhein-Westfalen","laender":["NW"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich","frei"],"vorhaben":["beratung","schulung","itsicherheit"],"hoehe":"50 % der Kosten externer Dienstleister, Zuschuss 4.000 € bis 15.000 €","bedingung":"Sitz in NRW; Teilnahme am monatlichen Losverfahren; erst nach der Bewilligung beauftragen; einmal in zwei Jahren","hinweis":"Gefördert werden IT-Analyse, Schulungen und IT-Grundschutz (z. B. Virenschutz, Firewall).","status":"offen","statusText":"Richtlinie gilt bis 31.12.2029","quelle":{"titel":"Richtlinie MID-Digitale Sicherheit, MB.NRW 2026 Nr. 12","url":"https://recht.nrw.de/system/files/pdf/announcement/2026/01/13/947c85/richtlinie-zur-durchfuehrung-des-foerderprogramms-.pdf"},"geprueft":"2026-12-06"},{"id":"digitalbonus-bayern","name":"Digitalbonus Bayern Standard / Plus","gebiet":"Bayern","laender":["BY"],"art":"Zuschuss","maxBeschaeftigte":49,"taetigkeit":["gewerblich"],"vorhaben":["itsicherheit","digital","ki"],"hoehe":"Standard bis 7.500 €, Plus (besonderer Innovationsgehalt) bis 30.000 €","bedingung":"Betriebsstätte in Bayern; gewerbesteuerpflichtig, weniger als 50 Beschäftigte (Vollzeitäquivalente), Jahresumsatz oder Jahresbilanzsumme höchstens 10 Mio. €; Antrag vor Beginn","hinweis":"IT-Sicherheit ist ausdrücklich förderfähig.","status":"offen","statusText":"läuft bis 31.12.2027","quelle":{"titel":"Richtlinien zum Förderprogramm „Digitalbonus“ (BAYERN.RECHT)","url":"https://www.gesetze-bayern.de/Content/Document/BayVV_7071_W_14585/true"},"geprueft":"2026-12-06"},{"id":"digi-zuschuss-hessen","name":"DIGI-Zuschuss Hessen","gebiet":"Hessen","laender":["HE"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich","frei"],"vorhaben":["itsicherheit","digital","schulung"],"hoehe":"bis 50 %, höchstens 10.000 €; ab 4.000 € förderfähigen Ausgaben","bedingung":"Teilnahme am Förderaufruf vor dem Antrag; Betriebsstätte in Hessen; nur einmal je Unternehmen","hinweis":"Beratung und Konzepterstellung sind nicht förderfähig, ebenso Vorhaben über 50.000 €.","status":"fenster","statusText":"Förderaufrufe zu festen Terminen, siehe WIBank","quelle":{"titel":"WIBank: Merkblatt DIGI-Zuschuss, Stand 10.04.2026","url":"https://www.wibank.de/resource/blob/wibank/464736/8c4d12698c41d88849d95ae7efa14f08/download-merkblatt-digitalisierungsmassnahmen-data.pdf"},"geprueft":"2026-12-06"},{"id":"digitalisierung-zuschuss-sachsen","name":"Digitalisierung Zuschuss EFRE","gebiet":"Sachsen","laender":["SN"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich","frei"],"vorhaben":["beratung","itsicherheit","digital","schulung"],"hoehe":"Kleinstunternehmen (Heranführung) bis 60 % von höchstens 10.000 €; Transformation bis 50 % (Kleinst- und kleine Unternehmen, höchstens 60.000 €) bzw. 35 % (mittlere, höchstens 100.000 €); ab 5.000 € Ausgaben","bedingung":"Sitz oder Betriebsstätte in Sachsen; Antrag vor Beginn bei der SAB","hinweis":"Externe Leistungen für Planung und Konzeption sind förderfähig.","status":"eingeschraenkt","statusText":"Antragsstopp für die Regionen Dresden und Chemnitz gemeldet","quelle":{"titel":"FRL Digi-Z (REVOSax)","url":"https://www.revosax.sachsen.de/vorschrift/19736"},"geprueft":"2026-12-06"},{"id":"big-digital-brandenburg","name":"BIG-Digital (Brandenburgischer Innovationsgutschein)","gebiet":"Brandenburg","laender":["BB"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich"],"vorhaben":["beratung","digital","ki","schulung"],"hoehe":"50 %; Beratung bis 50.000 €, Umsetzung bis 250.000 €, Schulung bis 50.000 €; ab 5.000 € Kosten","bedingung":"kostenfreies Beratungsgespräch bei der WFBB vor dem Antrag; Umsetzung erst nach einer geförderten Beratung","hinweis":"Gefördert werden Organisations- und Prozessinnovationen; reine Anschaffungen von Hard- oder Software sind ausgeschlossen.","status":"offen","statusText":"Richtlinie gilt bis 30.06.2027","quelle":{"titel":"Förderdatenbank des Bundes: BIG-Digital","url":"https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Brandenburg/brandenburgischer-innovationsgutschein-big-digital.html"},"geprueft":"2026-12-06"},{"id":"digitalbonus-thueringen","name":"Digitalbonus Thüringen","gebiet":"Thüringen","laender":["TH"],"art":"Zuschuss","maxBeschaeftigte":249,"taetigkeit":["gewerblich","frei"],"vorhaben":["itsicherheit","digital","schulung"],"hoehe":"bis 50 %, höchstens 15.000 €; ab 5.000 € Ausgaben","bedingung":"Digitalisierungskonzept mit dem Antrag; höchstens zwei Vorhaben; Antrag vor Beginn bei der TAB","hinweis":"Freie Berufe nur in bestimmten Bereichen.","status":"endet","statusText":"Richtlinie tritt mit Ablauf des 31.12.2026 außer Kraft","quelle":{"titel":"TAB: Richtlinie Digitalbonus Thüringen","url":"https://dokumente.aufbaubank.de/10909-Digitalbonus-Richtlinie.pdf"},"geprueft":"2026-12-06"},{"id":"dku-schleswig-holstein","name":"Digitalisierungsmaßnahmen in kleinen Unternehmen (DKU)","gebiet":"Schleswig-Holstein","laender":["SH"],"art":"Zuschuss","maxBeschaeftigte":49,"taetigkeit":["gewerblich"],"vorhaben":["beratung","itsicherheit","digital","schulung"],"hoehe":"Beratung: 40 %, Zuschuss höchstens 8.000 €; Umsetzung: 40 %, Zuschuss höchstens 80.000 €","bedingung":"nur kleine Unternehmen; Antrag vor Beginn über die WTSH","hinweis":"Beratung nur durch Berater mit go-digital-Lizenz. Das Bundesprogramm go-digital ist Ende 2024 ausgelaufen – fragen Sie den Berater nach seiner Autorisierung. Die Umsetzung muss zum Klimaschutz beitragen.","status":"offen","statusText":"Richtlinie gilt bis 30.06.2027","quelle":{"titel":"Förderdatenbank des Bundes: DKU","url":"https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Schleswig-Holstein/lpw-21-27-digitalisierungsmassnahmen-ku.html"},"geprueft":"2026-12-06"}],"kostenlos":[{"id":"transferstelle","name":"Transferstelle Cybersicherheit im Mittelstand","text":"Erste bundesweite Anlaufstelle für Fragen zur IT-Sicherheit, mit kostenlosen Werkzeugen, Schulungen und Hilfe im Notfall.","vorhaben":["beratung","itsicherheit","schulung"],"quelle":{"titel":"BMWE: Cybersicherheit","url":"https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/cybersicherheit.html"}},{"id":"mittelstand-digital","name":"Mittelstand-Digital Zentren","text":"Anbieterneutrale Orientierung zu Digitalisierung und KI; ab 2027 als neues Netzwerk mit zusätzlichem Schwerpunkt IT- und Cybersicherheit.","vorhaben":["digital","ki","itsicherheit","schulung"],"quelle":{"titel":"BMWE: Förderschwerpunkt Mittelstand-Digital","url":"https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/MittelstandDigital/foerderschwerpunkt-mittelstanddigital.html"}},{"id":"edih","name":"European Digital Innovation Hubs","text":"Von der EU geförderte Anlaufstellen für KMU und öffentliche Stellen zu KI, Cybersicherheit und digitalen Kompetenzen – „Ausprobieren vor dem Investieren“.","vorhaben":["ki","digital","itsicherheit"],"quelle":{"titel":"BMWE: Mittelstand digitalisieren","url":"https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/mittelstanddigitalisieren.html"}},{"id":"acs","name":"Allianz für Cyber-Sicherheit (BSI)","text":"Initiative des BSI; die Teilnahme ist kostenlos: Erfahrungsaustausch, Handlungsempfehlungen und aktuelle Warnungen.","vorhaben":["itsicherheit","schulung"],"quelle":{"titel":"Allianz für Cyber-Sicherheit","url":"https://www.allianz-fuer-cybersicherheit.de/"}}]};
+const TEXTE = {"titel":"Fördermittel-Check: Welche Förderung kommt für Ihr Vorhaben in Frage?","vorab":"Fast alle Programme fördern nur Vorhaben, die noch nicht begonnen haben. Schon die Beauftragung eines Dienstleisters gilt meist als Beginn. Stellen Sie den Antrag deshalb, bevor Sie einen Auftrag erteilen.","laender":[["BW","Baden-Württemberg"],["BY","Bayern"],["BE","Berlin"],["BB","Brandenburg"],["HB","Bremen"],["HH","Hamburg"],["HE","Hessen"],["MV","Mecklenburg-Vorpommern"],["NI","Niedersachsen"],["NW","Nordrhein-Westfalen"],["RP","Rheinland-Pfalz"],["SL","Saarland"],["SN","Sachsen"],["ST","Sachsen-Anhalt"],["SH","Schleswig-Holstein"],["TH","Thüringen"]],"fragen":[{"name":"land","typ":"auswahl","frage":"In welchem Bundesland liegt Ihr Unternehmen oder die betroffene Betriebsstätte?","beschriftung":"Bundesland"},{"name":"ma","typ":"eine","frage":"Wie viele Beschäftigte hat Ihr Unternehmen?","hinweis":"Gezählt wird nach der KMU-Definition der EU, also mit verbundenen Unternehmen. Viele Programme setzen zusätzlich Grenzen bei Umsatz oder Bilanzsumme.","optionen":[{"wert":"9","titel":"Weniger als 10"},{"wert":"49","titel":"10 bis 49"},{"wert":"249","titel":"50 bis 249"},{"wert":"250","titel":"250 oder mehr"}]},{"name":"taet","typ":"eine","frage":"Wie ist Ihr Unternehmen tätig?","optionen":[{"wert":"gewerblich","titel":"Gewerblich, einschließlich Handwerk und Handel"},{"wert":"frei","titel":"Freier Beruf"},{"wert":"sonstig","titel":"Verein, Kommune oder andere öffentliche Einrichtung"}]},{"name":"vorhaben","typ":"mehrere","frage":"Was haben Sie vor? Mehrfachauswahl möglich.","optionen":[{"wert":"beratung","titel":"Beratung, Analyse oder Konzept","beschreibung":"z. B. Bestandsaufnahme der IT-Sicherheit, NIS2-Prüfung, Sicherheitskonzept"},{"wert":"itsicherheit","titel":"IT-Sicherheit umsetzen","beschreibung":"z. B. Datensicherung, Firewall, Virenschutz, Verschlüsselung"},{"wert":"digital","titel":"Abläufe digitalisieren","beschreibung":"z. B. neue Software, digitale Prozesse, Schnittstellen"},{"wert":"ki","titel":"Künstliche Intelligenz einführen"},{"wert":"schulung","titel":"Beschäftigte schulen","beschreibung":"z. B. Sensibilisierung gegen Phishing, KI-Kompetenz"}]},{"name":"begonnen","typ":"eine","frage":"Haben Sie für das Vorhaben schon einen Auftrag erteilt, verbindlich bestellt oder damit begonnen?","optionen":[{"wert":"nein","titel":"Nein"},{"wert":"ja","titel":"Ja"}]},{"name":"dm","typ":"eine","frage":"Hat Ihr Unternehmen in den letzten drei Jahren andere staatliche Zuschüsse erhalten?","optionen":[{"wert":"nein","titel":"Nein"},{"wert":"ja","titel":"Ja"},{"wert":"unsicher","titel":"Weiß nicht"}]}],"fehlt":"Bitte beantworten Sie alle Fragen und wählen Sie mindestens ein Vorhaben.","ergebnis":{"eins":"Ein Programm kommt in Frage.","mehrere":"{n} Programme kommen in Frage.","gross":"Für Unternehmen ab 250 Beschäftigten haben wir kein passendes Zuschussprogramm erfasst.","sonstig":"Die erfassten Programme richten sich an Unternehmen und freie Berufe.","keins":"Für diese Angaben haben wir derzeit kein passendes Zuschussprogramm erfasst."},"status":{"offen":"offen","fenster":"nur zu festen Terminen","eingeschraenkt":"eingeschränkt","endet":"endet bald"},"begonnen":"Sie haben schon beauftragt oder begonnen. Die meisten Programme schließen das aus. Prüfen Sie vor einem Antrag die Richtlinie, und beginnen Sie neue Teilvorhaben erst nach der Bewilligung.","deMinimis":{"vor":"Viele Zuschüsse sind sogenannte De-minimis-Beihilfen. Je Unternehmen dürfen sie zusammen höchstens 300.000 € betragen, gerechnet über die drei Jahre vor jeder neuen Bewilligung (","link":{"titel":"Verordnung (EU) 2023/2831","url":"https://eur-lex.europa.eu/eli/reg/2023/2831/oj/deu"},"nach":"). Halten Sie Ihre Bescheide der letzten drei Jahre für den Antrag bereit."},"hardware":"Reine Anschaffungen von Hardware wie Rechnern oder Servern sind in vielen Programmen nicht oder nur als Teil eines größeren Vorhabens förderfähig. Manche Programme setzen außerdem ein Mindestalter des Unternehmens voraus. Die Einzelheiten stehen in der jeweiligen Richtlinie.","anlaufstellen":"Öffentliche Anlaufstellen","hinweis":"Der Check ist eine unverbindliche Orientierung und keine Förderzusage. Er berücksichtigt nur ausgewählte Programme zu Beratung, IT-Sicherheit, Digitalisierung und KI. Verbindlich sind allein die Richtlinien und die Entscheidung der Förderstelle; Mittel sind oft begrenzt, und Programme können kurzfristig schließen."};
+const $ = (id) => document.getElementById(id);
+const alterTage = (Date.now() - new Date(DATEN.stand + 'T12:00:00').getTime()) / 86400000;
+$('veraltet').hidden = !(alterTage > 90);
+
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const zeile = (dl, label, wert) => { if (wert) dl.append(el('dt', label), el('dd', wert)); };
+const karte = (p) => {
+  const art = el('article', '', 'prog');
+  const kopf = el('div', '', 'prog-kopf');
+  kopf.append(el('h3', p.name), el('span', TEXTE.status[p.status] || p.status, 'badge badge--' + p.status));
+  art.append(kopf, el('p', p.gebiet + ' · ' + p.art, 'prog-gebiet'));
+  const dl = el('dl');
+  zeile(dl, 'Förderung', p.hoehe);
+  zeile(dl, 'Wichtig', p.bedingung);
+  zeile(dl, 'Hinweis', p.hinweis);
+  zeile(dl, 'Stand', p.statusText);
+  art.append(dl);
+  const q = el('p', '', 'prog-quelle');
+  const a = el('a', p.quelle.titel); a.href = p.quelle.url;
+  q.append('Quelle: ', a);
+  art.append(q);
+  return art;
+};
+
+const form = $('foerder');
+const box = $('foerder-result');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const r = auswerten({
+    land: String(d.get('land') || ''), ma: String(d.get('ma') || ''), taet: String(d.get('taet') || ''),
+    vorhaben: d.getAll('vorhaben').map(String), begonnen: String(d.get('begonnen') || ''), dm: String(d.get('dm') || ''),
+  }, DATEN);
+  $('foerder-missing').hidden = !!r;
+  if (!r) return;
+  $('foerder-title').textContent = TEXTE.ergebnis[r.titel].replace('{n}', String(r.programme.length));
+  $('foerder-liste').replaceChildren(...r.programme.map(karte));
+  $('foerder-frei').replaceChildren(...r.kostenlos.map((k) => {
+    const li = el('li'); const a = el('a', k.name); a.href = k.quelle.url;
+    li.append(a, ' – ' + k.text);
+    return li;
+  }));
+  $('foerder-frei-titel').hidden = r.kostenlos.length === 0;
+  $('foerder-begonnen').hidden = !r.begonnen;
+  $('foerder-dm').hidden = !r.deMinimis;
+  box.hidden = false;
+  $('foerder-title').focus({ preventScroll: true });
+  box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>

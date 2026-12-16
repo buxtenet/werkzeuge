@@ -6,6 +6,7 @@ Selbsttests und Daten, die auf [buxtenet.de](https://www.buxtenet.de/) gepflegt 
 |---|---|---|
 | [NIS2-Check](nis2-check/) | Sechs Fragen zur ersten Einschätzung, ob ein Unternehmen unter das NIS2-Umsetzungsgesetz (BSI-Gesetz) fällt. | [buxtenet.de](https://www.buxtenet.de/wissen/nis2-check/) |
 | [KI-Reifegrad-Check](ki-check/) | Zehn Fragen dazu, wo eine Organisation bei der Einführung von KI steht und welcher Schritt als Nächstes sinnvoll ist. | [buxtenet.de](https://www.buxtenet.de/wissen/ki-check/) |
+| [Fördermittel-Check](foerdermittel-check/) | Welche Programme von Bund und Ländern Beratung, IT-Sicherheit, Digitalisierung und KI in kleinen und mittleren Unternehmen bezuschussen, mit Stand und amtlicher Quelle je Programm. | [buxtenet.de](https://www.buxtenet.de/wissen/foerdermittel-check/) |
 
 Jeder Ordner enthält eine eigenständige `index.html`, die Daten als JSON, eine Beschreibung (`README.md`) und die Lizenz.
 

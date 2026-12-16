@@ -1,0 +1,293 @@
+{
+  "stand": "2026-12-06",
+  "programme": [
+    {
+      "id": "bafa-unternehmensberatung",
+      "name": "Förderung von Unternehmensberatungen für KMU (BAFA)",
+      "gebiet": "Bund",
+      "laender": [
+        "*"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich",
+        "frei"
+      ],
+      "vorhaben": [
+        "beratung"
+      ],
+      "hoehe": "50 % von höchstens 3.500 € Beratungskosten; in den neuen Ländern (ohne Berlin und Region Leipzig) sowie in den Regionen Lüneburg und Trier 80 %, höchstens 2.800 €",
+      "bedingung": "Antrag vor Beginn der Beratung, Beratung durch ein beim BAFA registriertes Beratungsunternehmen; ab 2027 Antrag über ELSTER oder BundID",
+      "hinweis": "",
+      "status": "offen",
+      "statusText": "Richtlinie bis 31.12.2028 verlängert, geänderte Bedingungen für Anträge ab 01.01.2027",
+      "quelle": {
+        "titel": "BAFA: Förderung von Unternehmensberatungen für KMU",
+        "url": "https://www.bafa.de/unb"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "mid-digitale-sicherheit",
+      "name": "MID-Digitale Sicherheit",
+      "gebiet": "Nordrhein-Westfalen",
+      "laender": [
+        "NW"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich",
+        "frei"
+      ],
+      "vorhaben": [
+        "beratung",
+        "schulung",
+        "itsicherheit"
+      ],
+      "hoehe": "50 % der Kosten externer Dienstleister, Zuschuss 4.000 € bis 15.000 €",
+      "bedingung": "Sitz in NRW; Teilnahme am monatlichen Losverfahren; erst nach der Bewilligung beauftragen; einmal in zwei Jahren",
+      "hinweis": "Gefördert werden IT-Analyse, Schulungen und IT-Grundschutz (z. B. Virenschutz, Firewall).",
+      "status": "offen",
+      "statusText": "Richtlinie gilt bis 31.12.2029",
+      "quelle": {
+        "titel": "Richtlinie MID-Digitale Sicherheit, MB.NRW 2026 Nr. 12",
+        "url": "https://recht.nrw.de/system/files/pdf/announcement/2026/01/13/947c85/richtlinie-zur-durchfuehrung-des-foerderprogramms-.pdf"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "digitalbonus-bayern",
+      "name": "Digitalbonus Bayern Standard / Plus",
+      "gebiet": "Bayern",
+      "laender": [
+        "BY"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 49,
+      "taetigkeit": [
+        "gewerblich"
+      ],
+      "vorhaben": [
+        "itsicherheit",
+        "digital",
+        "ki"
+      ],
+      "hoehe": "Standard bis 7.500 €, Plus (besonderer Innovationsgehalt) bis 30.000 €",
+      "bedingung": "Betriebsstätte in Bayern; gewerbesteuerpflichtig, weniger als 50 Beschäftigte (Vollzeitäquivalente), Jahresumsatz oder Jahresbilanzsumme höchstens 10 Mio. €; Antrag vor Beginn",
+      "hinweis": "IT-Sicherheit ist ausdrücklich förderfähig.",
+      "status": "offen",
+      "statusText": "läuft bis 31.12.2027",
+      "quelle": {
+        "titel": "Richtlinien zum Förderprogramm „Digitalbonus“ (BAYERN.RECHT)",
+        "url": "https://www.gesetze-bayern.de/Content/Document/BayVV_7071_W_14585/true"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "digi-zuschuss-hessen",
+      "name": "DIGI-Zuschuss Hessen",
+      "gebiet": "Hessen",
+      "laender": [
+        "HE"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich",
+        "frei"
+      ],
+      "vorhaben": [
+        "itsicherheit",
+        "digital",
+        "schulung"
+      ],
+      "hoehe": "bis 50 %, höchstens 10.000 €; ab 4.000 € förderfähigen Ausgaben",
+      "bedingung": "Teilnahme am Förderaufruf vor dem Antrag; Betriebsstätte in Hessen; nur einmal je Unternehmen",
+      "hinweis": "Beratung und Konzepterstellung sind nicht förderfähig, ebenso Vorhaben über 50.000 €.",
+      "status": "fenster",
+      "statusText": "Förderaufrufe zu festen Terminen, siehe WIBank",
+      "quelle": {
+        "titel": "WIBank: Merkblatt DIGI-Zuschuss, Stand 10.04.2026",
+        "url": "https://www.wibank.de/resource/blob/wibank/464736/8c4d12698c41d88849d95ae7efa14f08/download-merkblatt-digitalisierungsmassnahmen-data.pdf"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "digitalisierung-zuschuss-sachsen",
+      "name": "Digitalisierung Zuschuss EFRE",
+      "gebiet": "Sachsen",
+      "laender": [
+        "SN"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich",
+        "frei"
+      ],
+      "vorhaben": [
+        "beratung",
+        "itsicherheit",
+        "digital",
+        "schulung"
+      ],
+      "hoehe": "Kleinstunternehmen (Heranführung) bis 60 % von höchstens 10.000 €; Transformation bis 50 % (Kleinst- und kleine Unternehmen, höchstens 60.000 €) bzw. 35 % (mittlere, höchstens 100.000 €); ab 5.000 € Ausgaben",
+      "bedingung": "Sitz oder Betriebsstätte in Sachsen; Antrag vor Beginn bei der SAB",
+      "hinweis": "Externe Leistungen für Planung und Konzeption sind förderfähig.",
+      "status": "eingeschraenkt",
+      "statusText": "Antragsstopp für die Regionen Dresden und Chemnitz gemeldet",
+      "quelle": {
+        "titel": "FRL Digi-Z (REVOSax)",
+        "url": "https://www.revosax.sachsen.de/vorschrift/19736"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "big-digital-brandenburg",
+      "name": "BIG-Digital (Brandenburgischer Innovationsgutschein)",
+      "gebiet": "Brandenburg",
+      "laender": [
+        "BB"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich"
+      ],
+      "vorhaben": [
+        "beratung",
+        "digital",
+        "ki",
+        "schulung"
+      ],
+      "hoehe": "50 %; Beratung bis 50.000 €, Umsetzung bis 250.000 €, Schulung bis 50.000 €; ab 5.000 € Kosten",
+      "bedingung": "kostenfreies Beratungsgespräch bei der WFBB vor dem Antrag; Umsetzung erst nach einer geförderten Beratung",
+      "hinweis": "Gefördert werden Organisations- und Prozessinnovationen; reine Anschaffungen von Hard- oder Software sind ausgeschlossen.",
+      "status": "offen",
+      "statusText": "Richtlinie gilt bis 30.06.2027",
+      "quelle": {
+        "titel": "Förderdatenbank des Bundes: BIG-Digital",
+        "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Brandenburg/brandenburgischer-innovationsgutschein-big-digital.html"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "digitalbonus-thueringen",
+      "name": "Digitalbonus Thüringen",
+      "gebiet": "Thüringen",
+      "laender": [
+        "TH"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 249,
+      "taetigkeit": [
+        "gewerblich",
+        "frei"
+      ],
+      "vorhaben": [
+        "itsicherheit",
+        "digital",
+        "schulung"
+      ],
+      "hoehe": "bis 50 %, höchstens 15.000 €; ab 5.000 € Ausgaben",
+      "bedingung": "Digitalisierungskonzept mit dem Antrag; höchstens zwei Vorhaben; Antrag vor Beginn bei der TAB",
+      "hinweis": "Freie Berufe nur in bestimmten Bereichen.",
+      "status": "endet",
+      "statusText": "Richtlinie tritt mit Ablauf des 31.12.2026 außer Kraft",
+      "quelle": {
+        "titel": "TAB: Richtlinie Digitalbonus Thüringen",
+        "url": "https://dokumente.aufbaubank.de/10909-Digitalbonus-Richtlinie.pdf"
+      },
+      "geprueft": "2026-12-06"
+    },
+    {
+      "id": "dku-schleswig-holstein",
+      "name": "Digitalisierungsmaßnahmen in kleinen Unternehmen (DKU)",
+      "gebiet": "Schleswig-Holstein",
+      "laender": [
+        "SH"
+      ],
+      "art": "Zuschuss",
+      "maxBeschaeftigte": 49,
+      "taetigkeit": [
+        "gewerblich"
+      ],
+      "vorhaben": [
+        "beratung",
+        "itsicherheit",
+        "digital",
+        "schulung"
+      ],
+      "hoehe": "Beratung: 40 %, Zuschuss höchstens 8.000 €; Umsetzung: 40 %, Zuschuss höchstens 80.000 €",
+      "bedingung": "nur kleine Unternehmen; Antrag vor Beginn über die WTSH",
+      "hinweis": "Beratung nur durch Berater mit go-digital-Lizenz. Das Bundesprogramm go-digital ist Ende 2024 ausgelaufen – fragen Sie den Berater nach seiner Autorisierung. Die Umsetzung muss zum Klimaschutz beitragen.",
+      "status": "offen",
+      "statusText": "Richtlinie gilt bis 30.06.2027",
+      "quelle": {
+        "titel": "Förderdatenbank des Bundes: DKU",
+        "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Schleswig-Holstein/lpw-21-27-digitalisierungsmassnahmen-ku.html"
+      },
+      "geprueft": "2026-12-06"
+    }
+  ],
+  "kostenlos": [
+    {
+      "id": "transferstelle",
+      "name": "Transferstelle Cybersicherheit im Mittelstand",
+      "text": "Erste bundesweite Anlaufstelle für Fragen zur IT-Sicherheit, mit kostenlosen Werkzeugen, Schulungen und Hilfe im Notfall.",
+      "vorhaben": [
+        "beratung",
+        "itsicherheit",
+        "schulung"
+      ],
+      "quelle": {
+        "titel": "BMWE: Cybersicherheit",
+        "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/cybersicherheit.html"
+      }
+    },
+    {
+      "id": "mittelstand-digital",
+      "name": "Mittelstand-Digital Zentren",
+      "text": "Anbieterneutrale Orientierung zu Digitalisierung und KI; ab 2027 als neues Netzwerk mit zusätzlichem Schwerpunkt IT- und Cybersicherheit.",
+      "vorhaben": [
+        "digital",
+        "ki",
+        "itsicherheit",
+        "schulung"
+      ],
+      "quelle": {
+        "titel": "BMWE: Förderschwerpunkt Mittelstand-Digital",
+        "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/MittelstandDigital/foerderschwerpunkt-mittelstanddigital.html"
+      }
+    },
+    {
+      "id": "edih",
+      "name": "European Digital Innovation Hubs",
+      "text": "Von der EU geförderte Anlaufstellen für KMU und öffentliche Stellen zu KI, Cybersicherheit und digitalen Kompetenzen – „Ausprobieren vor dem Investieren“.",
+      "vorhaben": [
+        "ki",
+        "digital",
+        "itsicherheit"
+      ],
+      "quelle": {
+        "titel": "BMWE: Mittelstand digitalisieren",
+        "url": "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Dossier/mittelstanddigitalisieren.html"
+      }
+    },
+    {
+      "id": "acs",
+      "name": "Allianz für Cyber-Sicherheit (BSI)",
+      "text": "Initiative des BSI; die Teilnahme ist kostenlos: Erfahrungsaustausch, Handlungsempfehlungen und aktuelle Warnungen.",
+      "vorhaben": [
+        "itsicherheit",
+        "schulung"
+      ],
+      "quelle": {
+        "titel": "Allianz für Cyber-Sicherheit",
+        "url": "https://www.allianz-fuer-cybersicherheit.de/"
+      }
+    }
+  ]
+}

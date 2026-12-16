@@ -1,0 +1,212 @@
+{
+  "titel": "Fördermittel-Check: Welche Förderung kommt für Ihr Vorhaben in Frage?",
+  "vorab": "Fast alle Programme fördern nur Vorhaben, die noch nicht begonnen haben. Schon die Beauftragung eines Dienstleisters gilt meist als Beginn. Stellen Sie den Antrag deshalb, bevor Sie einen Auftrag erteilen.",
+  "laender": [
+    [
+      "BW",
+      "Baden-Württemberg"
+    ],
+    [
+      "BY",
+      "Bayern"
+    ],
+    [
+      "BE",
+      "Berlin"
+    ],
+    [
+      "BB",
+      "Brandenburg"
+    ],
+    [
+      "HB",
+      "Bremen"
+    ],
+    [
+      "HH",
+      "Hamburg"
+    ],
+    [
+      "HE",
+      "Hessen"
+    ],
+    [
+      "MV",
+      "Mecklenburg-Vorpommern"
+    ],
+    [
+      "NI",
+      "Niedersachsen"
+    ],
+    [
+      "NW",
+      "Nordrhein-Westfalen"
+    ],
+    [
+      "RP",
+      "Rheinland-Pfalz"
+    ],
+    [
+      "SL",
+      "Saarland"
+    ],
+    [
+      "SN",
+      "Sachsen"
+    ],
+    [
+      "ST",
+      "Sachsen-Anhalt"
+    ],
+    [
+      "SH",
+      "Schleswig-Holstein"
+    ],
+    [
+      "TH",
+      "Thüringen"
+    ]
+  ],
+  "fragen": [
+    {
+      "name": "land",
+      "typ": "auswahl",
+      "frage": "In welchem Bundesland liegt Ihr Unternehmen oder die betroffene Betriebsstätte?",
+      "beschriftung": "Bundesland"
+    },
+    {
+      "name": "ma",
+      "typ": "eine",
+      "frage": "Wie viele Beschäftigte hat Ihr Unternehmen?",
+      "hinweis": "Gezählt wird nach der KMU-Definition der EU, also mit verbundenen Unternehmen. Viele Programme setzen zusätzlich Grenzen bei Umsatz oder Bilanzsumme.",
+      "optionen": [
+        {
+          "wert": "9",
+          "titel": "Weniger als 10"
+        },
+        {
+          "wert": "49",
+          "titel": "10 bis 49"
+        },
+        {
+          "wert": "249",
+          "titel": "50 bis 249"
+        },
+        {
+          "wert": "250",
+          "titel": "250 oder mehr"
+        }
+      ]
+    },
+    {
+      "name": "taet",
+      "typ": "eine",
+      "frage": "Wie ist Ihr Unternehmen tätig?",
+      "optionen": [
+        {
+          "wert": "gewerblich",
+          "titel": "Gewerblich, einschließlich Handwerk und Handel"
+        },
+        {
+          "wert": "frei",
+          "titel": "Freier Beruf"
+        },
+        {
+          "wert": "sonstig",
+          "titel": "Verein, Kommune oder andere öffentliche Einrichtung"
+        }
+      ]
+    },
+    {
+      "name": "vorhaben",
+      "typ": "mehrere",
+      "frage": "Was haben Sie vor? Mehrfachauswahl möglich.",
+      "optionen": [
+        {
+          "wert": "beratung",
+          "titel": "Beratung, Analyse oder Konzept",
+          "beschreibung": "z. B. Bestandsaufnahme der IT-Sicherheit, NIS2-Prüfung, Sicherheitskonzept"
+        },
+        {
+          "wert": "itsicherheit",
+          "titel": "IT-Sicherheit umsetzen",
+          "beschreibung": "z. B. Datensicherung, Firewall, Virenschutz, Verschlüsselung"
+        },
+        {
+          "wert": "digital",
+          "titel": "Abläufe digitalisieren",
+          "beschreibung": "z. B. neue Software, digitale Prozesse, Schnittstellen"
+        },
+        {
+          "wert": "ki",
+          "titel": "Künstliche Intelligenz einführen"
+        },
+        {
+          "wert": "schulung",
+          "titel": "Beschäftigte schulen",
+          "beschreibung": "z. B. Sensibilisierung gegen Phishing, KI-Kompetenz"
+        }
+      ]
+    },
+    {
+      "name": "begonnen",
+      "typ": "eine",
+      "frage": "Haben Sie für das Vorhaben schon einen Auftrag erteilt, verbindlich bestellt oder damit begonnen?",
+      "optionen": [
+        {
+          "wert": "nein",
+          "titel": "Nein"
+        },
+        {
+          "wert": "ja",
+          "titel": "Ja"
+        }
+      ]
+    },
+    {
+      "name": "dm",
+      "typ": "eine",
+      "frage": "Hat Ihr Unternehmen in den letzten drei Jahren andere staatliche Zuschüsse erhalten?",
+      "optionen": [
+        {
+          "wert": "nein",
+          "titel": "Nein"
+        },
+        {
+          "wert": "ja",
+          "titel": "Ja"
+        },
+        {
+          "wert": "unsicher",
+          "titel": "Weiß nicht"
+        }
+      ]
+    }
+  ],
+  "fehlt": "Bitte beantworten Sie alle Fragen und wählen Sie mindestens ein Vorhaben.",
+  "ergebnis": {
+    "eins": "Ein Programm kommt in Frage.",
+    "mehrere": "{n} Programme kommen in Frage.",
+    "gross": "Für Unternehmen ab 250 Beschäftigten haben wir kein passendes Zuschussprogramm erfasst.",
+    "sonstig": "Die erfassten Programme richten sich an Unternehmen und freie Berufe.",
+    "keins": "Für diese Angaben haben wir derzeit kein passendes Zuschussprogramm erfasst."
+  },
+  "status": {
+    "offen": "offen",
+    "fenster": "nur zu festen Terminen",
+    "eingeschraenkt": "eingeschränkt",
+    "endet": "endet bald"
+  },
+  "begonnen": "Sie haben schon beauftragt oder begonnen. Die meisten Programme schließen das aus. Prüfen Sie vor einem Antrag die Richtlinie, und beginnen Sie neue Teilvorhaben erst nach der Bewilligung.",
+  "deMinimis": {
+    "vor": "Viele Zuschüsse sind sogenannte De-minimis-Beihilfen. Je Unternehmen dürfen sie zusammen höchstens 300.000 € betragen, gerechnet über die drei Jahre vor jeder neuen Bewilligung (",
+    "link": {
+      "titel": "Verordnung (EU) 2023/2831",
+      "url": "https://eur-lex.europa.eu/eli/reg/2023/2831/oj/deu"
+    },
+    "nach": "). Halten Sie Ihre Bescheide der letzten drei Jahre für den Antrag bereit."
+  },
+  "hardware": "Reine Anschaffungen von Hardware wie Rechnern oder Servern sind in vielen Programmen nicht oder nur als Teil eines größeren Vorhabens förderfähig. Manche Programme setzen außerdem ein Mindestalter des Unternehmens voraus. Die Einzelheiten stehen in der jeweiligen Richtlinie.",
+  "anlaufstellen": "Öffentliche Anlaufstellen",
+  "hinweis": "Der Check ist eine unverbindliche Orientierung und keine Förderzusage. Er berücksichtigt nur ausgewählte Programme zu Beratung, IT-Sicherheit, Digitalisierung und KI. Verbindlich sind allein die Richtlinien und die Entscheidung der Förderstelle; Mittel sind oft begrenzt, und Programme können kurzfristig schließen."
+}
