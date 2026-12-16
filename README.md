@@ -1,5 +1,7 @@
 # Offene Werkzeuge von buxtenet.de
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25282489.svg)](https://doi.org/10.5281/zenodo.25282489)
+
 Selbsttests und Daten, die auf [buxtenet.de](https://www.buxtenet.de/) gepflegt werden, als eigenständige Pakete zum freien Gebrauch. Alle Werkzeuge laufen vollständig im Browser: ohne Server, ohne Cookies, ohne Tracking und ohne externe Skripte.
 
 | Werkzeug | Worum es geht | Gepflegte Fassung |
@@ -13,7 +15,9 @@ Jeder Ordner enthält eine eigenständige `index.html`, die Daten als JSON, eine
 
 ## Zitieren
 
-Zitierangaben stehen in `CITATION.cff`. Jede Veröffentlichung (Release) dieses Repositorys wird bei [Zenodo](https://zenodo.org/) dauerhaft archiviert und erhält eine DOI. Veröffentlicht wird höchstens einmal im Monat, wenn sich etwas geändert hat.
+Zitiervorschlag: Buxtenet Systemhaus GmbH & Co. KG: Buxtenet – Offene Werkzeuge zur Informationssicherheit. Zenodo. https://doi.org/10.5281/zenodo.25282489
+
+Die DOI gilt für alle Versionen und führt immer zum neuesten Stand. Zitierangaben stehen außerdem in `CITATION.cff`. Jede Veröffentlichung (Release) dieses Repositorys wird bei [Zenodo](https://zenodo.org/) dauerhaft archiviert und erhält eine DOI. Veröffentlicht wird höchstens einmal im Monat, wenn sich etwas geändert hat.
 
 ## Lizenz
 

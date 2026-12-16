@@ -12,6 +12,7 @@ license:
   - CC-BY-4.0
 url: "https://www.buxtenet.de/wissen/"
 repository-code: "https://github.com/buxtenet/werkzeuge"
+doi: "10.5281/zenodo.25282489"
 keywords:
   - "NIS2"
   - "BSI-Gesetz"

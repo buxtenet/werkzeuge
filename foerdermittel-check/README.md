@@ -33,6 +33,10 @@ Der Check ist eine unverbindliche Orientierung und keine Förderzusage. Er berü
 
 Bei Weitergabe oder Einbindung nennen Sie bitte die Quelle, etwa so: „Fördermittel-Check von Buxtenet Systemhaus, buxtenet.de, CC BY 4.0“. Haben Sie Inhalte verändert, weisen Sie bitte darauf hin. Der Hinweis im Fußbereich von `index.html` erfüllt die Quellenangabe, wenn Sie ihn stehen lassen.
 
+## Zitieren
+
+Dieses Werkzeug gehört zu den offenen Werkzeugen von buxtenet.de. Sie sind bei Zenodo dauerhaft archiviert und zitierfähig: https://doi.org/10.5281/zenodo.25282489
+
 ## Rückmeldungen
 
 Fehler oder Vorschläge gerne per E-Mail an kontakt@buxtenet.de.
