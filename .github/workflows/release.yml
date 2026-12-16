@@ -1,4 +1,5 @@
-# Erzeugt aus einer Versionsmarke (vJJJJ.MM.TT) ein Release. Zenodo archiviert jedes Release mit DOI.
+# Erzeugt aus einer Versionsmarke (vJJJJ.MM.TT) ein Release. Zenodo archiviert jedes Release mit DOI,
+# Software Heritage archiviert das Repository mit seiner vollständigen Geschichte (Save Code Now).
 # Diese Datei wird aus buxtenet.de erzeugt; Änderungen hier werden beim nächsten Abgleich überschrieben.
 name: Release
 
@@ -21,3 +22,8 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Stand ${TAG#v}" \
             --notes "Automatisch erzeugter Stand der offenen Werkzeuge von buxtenet.de: NIS2-Check, KI-Reifegrad-Check, Fördermittel-Check, Übersicht offener KI-Modelle. Code unter MIT-Lizenz, Inhalte unter CC BY 4.0."
+      - name: Bei Software Heritage archivieren
+        # Öffentliche Schnittstelle „Save Code Now“, ohne Anmeldung. Ein Fehler hier hält das Release nicht auf.
+        run: |
+          curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/https://github.com/$GITHUB_REPOSITORY/" \
+            || echo "Software Heritage hat die Anfrage nicht angenommen; nächster Versuch beim nächsten Release."

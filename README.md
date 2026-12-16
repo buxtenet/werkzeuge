@@ -17,7 +17,7 @@ Jeder Ordner enthält eine eigenständige `index.html`, die Daten als JSON, eine
 
 Zitiervorschlag: Buxtenet Systemhaus GmbH & Co. KG: Buxtenet – Offene Werkzeuge zur Informationssicherheit. Zenodo. https://doi.org/10.5281/zenodo.25282489
 
-Die DOI gilt für alle Versionen und führt immer zum neuesten Stand. Zitierangaben stehen außerdem in `CITATION.cff`. Jede Veröffentlichung (Release) dieses Repositorys wird bei [Zenodo](https://zenodo.org/) dauerhaft archiviert und erhält eine DOI. Veröffentlicht wird höchstens einmal im Monat, wenn sich etwas geändert hat.
+Die DOI gilt für alle Versionen und führt immer zum neuesten Stand. Zitierangaben stehen außerdem in `CITATION.cff`. Jede Veröffentlichung (Release) dieses Repositorys wird bei [Zenodo](https://zenodo.org/) dauerhaft archiviert und erhält eine DOI. Zusätzlich archiviert [Software Heritage](https://www.softwareheritage.org/) das Repository mit seiner vollständigen Geschichte. Veröffentlicht wird höchstens einmal im Monat, wenn sich etwas geändert hat.
 
 ## Lizenz
 
