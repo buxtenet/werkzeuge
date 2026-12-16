@@ -1,0 +1,25 @@
+{
+  "title": "Buxtenet – Offene Werkzeuge zur Informationssicherheit",
+  "upload_type": "software",
+  "description": "<p>Selbsttests und Daten, die auf buxtenet.de gepflegt werden, als eigenständige Pakete: NIS2-Check, KI-Reifegrad-Check, Fördermittel-Check und Übersicht offener KI-Modelle. Alle Werkzeuge laufen vollständig im Browser. Code unter MIT-Lizenz, Inhalte unter CC BY 4.0.</p><p>Gepflegte Fassung: <a href=\"https://www.buxtenet.de/wissen/\">buxtenet.de/wissen</a>. Die Werkzeuge geben eine vereinfachte, unverbindliche Orientierung und ersetzen keine Einzelfallprüfung und keine Rechtsberatung.</p>",
+  "creators": [
+    {
+      "name": "Buxtenet Systemhaus GmbH & Co. KG"
+    }
+  ],
+  "license": "MIT",
+  "language": "deu",
+  "keywords": [
+    "NIS2",
+    "BSI-Gesetz",
+    "Informationssicherheit",
+    "IT-Sicherheit",
+    "KI-Einführung",
+    "KI-Verordnung",
+    "Fördermittel",
+    "offene KI-Modelle",
+    "Selbsttest",
+    "Mittelstand"
+  ],
+  "notes": "Code unter MIT-Lizenz, Inhalte (Fragen, Texte, Daten) unter CC BY 4.0. Namensnennung: Buxtenet Systemhaus, buxtenet.de."
+}

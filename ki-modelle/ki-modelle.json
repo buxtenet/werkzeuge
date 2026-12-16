@@ -1,0 +1,682 @@
+{
+  "stand": "2026-12-11",
+  "klassen": [
+    {
+      "id": "arbeitsplatz",
+      "name": "Arbeitsplatz",
+      "geraet": "Kompaktrechner mit gemeinsamem Speicher oder Workstation mit Profi-Grafikkarte",
+      "budgetGb": 96,
+      "erklaerung": "Diese Größe erreichen mehrere Gerätetypen verschiedener Hersteller.",
+      "quelle": null
+    },
+    {
+      "id": "serverschrank",
+      "name": "Serverschrank",
+      "geraet": "Ein Server im eigenen Schrank mit bis zu vier Rechenzentrums-GPUs zu je 80 GB",
+      "budgetGb": 320,
+      "erklaerung": "Annahme für diese Übersicht: ein einzelner GPU-Server, wie er im Serverraum eines mittelständischen Unternehmens steht.",
+      "quelle": null
+    },
+    {
+      "id": "rechenzentrum",
+      "name": "Rechenzentrum",
+      "geraet": "GPU-Server mit acht aktuellen Rechenzentrums-GPUs, zusammen rund 1 TB Grafikspeicher",
+      "budgetGb": 1000,
+      "erklaerung": "Annahme für diese Übersicht: ein voll ausgebauter GPU-Knoten im eigenen oder angemieteten Rechenzentrum. Größere Modelle lassen sich auf mehrere Knoten verteilen.",
+      "quelle": null
+    }
+  ],
+  "modelle": [
+    {
+      "id": "gemma-4",
+      "name": "Gemma 4 (31B)",
+      "anbieter": "Google DeepMind",
+      "sitz": "USA",
+      "veroeffentlicht": "2026-04",
+      "parameter": "30,7 Mrd.; die Familie umfasst auch kleinere Größen für Laptops",
+      "parameterMrd": 30.7,
+      "bedarfGb": 17,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text, Bild, Video",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Laut Google mehr als 35 Sprachen direkt nutzbar, vortrainiert auf über 140 Sprachen.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "staerken": "Allround, Bilder und Dokumente, Programmieren",
+      "download": "https://huggingface.co/google/gemma-4-31B-it",
+      "quellen": [
+        {
+          "titel": "Google: Gemma 4 Modellkarte",
+          "url": "https://ai.google.dev/gemma/docs/core/model_card_4"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss-20b",
+      "anbieter": "OpenAI",
+      "sitz": "USA",
+      "veroeffentlicht": "2025-08",
+      "parameter": "21 Mrd. gesamt (3,6 Mrd. aktiv)",
+      "parameterMrd": 21,
+      "bedarfGb": 16,
+      "bedarfBasis": "Anbieterangabe",
+      "eingabe": "Text",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "Zusätzlich gilt die Nutzungsrichtlinie von OpenAI für gpt-oss.",
+      "staerken": "Schlussfolgern, Werkzeugnutzung",
+      "download": "https://huggingface.co/openai/gpt-oss-20b",
+      "quellen": [
+        {
+          "titel": "OpenAI: gpt-oss-20b auf Hugging Face",
+          "url": "https://huggingface.co/openai/gpt-oss-20b"
+        },
+        {
+          "titel": "OpenAI: gpt-oss Model Card",
+          "url": "https://openai.com/index/gpt-oss-model-card"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "qwen-4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "anbieter": "Alibaba Cloud (Qwen)",
+      "sitz": "China",
+      "veroeffentlicht": "2026-12",
+      "parameter": "57 Mrd. gesamt, davon 35 Mrd. Kernmodell (3 Mrd. aktiv)",
+      "parameterMrd": 57,
+      "bedarfGb": 31,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text, Bild, Video",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Die Modellkarte nennt keine Sprachliste.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "staerken": "Agenten, Programmieren, lange Dokumente",
+      "download": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "quellen": [
+        {
+          "titel": "Qwen: Qwen4-35B-A3B auf Hugging Face",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "titel": "Hugging Face mit dem Qwen-Team: Welcome Qwen 4",
+          "url": "https://huggingface.co/blog/qwen4"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "anbieter": "OpenAI",
+      "sitz": "USA",
+      "veroeffentlicht": "2025-08",
+      "parameter": "117 Mrd. gesamt (5,1 Mrd. aktiv)",
+      "parameterMrd": 117,
+      "bedarfGb": 64,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "Zusätzlich gilt die Nutzungsrichtlinie von OpenAI für gpt-oss. Laut OpenAI passt das Modell auf eine GPU mit 80 GB.",
+      "staerken": "Schlussfolgern, Werkzeugnutzung",
+      "download": "https://huggingface.co/openai/gpt-oss-120b",
+      "quellen": [
+        {
+          "titel": "OpenAI: gpt-oss-120b auf Hugging Face",
+          "url": "https://huggingface.co/openai/gpt-oss-120b"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "mistral-small-4",
+      "name": "Mistral Small 4",
+      "anbieter": "Mistral AI",
+      "sitz": "Frankreich",
+      "veroeffentlicht": "2026-03",
+      "parameter": "119 Mrd. (6,5 Mrd. aktiv)",
+      "parameterMrd": 119,
+      "bedarfGb": 65,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text, Bild",
+      "deutsch": "genannt",
+      "deutschHinweis": "Deutsch laut Modellbibliothek eines Drittanbieters; Mistral selbst nennt das Modell mehrsprachig.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "staerken": "Allround mit Schlussfolgern, Bilder, Programmieren",
+      "download": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+      "quellen": [
+        {
+          "titel": "Mistral AI: Introducing Mistral Small 4",
+          "url": "https://mistral.ai/news/mistral-small-4/"
+        },
+        {
+          "titel": "Mistral AI: Dokumentation Mistral Small 4",
+          "url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03.md"
+        },
+        {
+          "titel": "Vast.ai: Modellbibliothek Mistral Small 4 (Sprachen, ergänzend)",
+          "url": "https://vast.ai/model/mistral-small-4-119b-2603"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "apertus-70b",
+      "name": "Apertus 70B",
+      "anbieter": "Swiss AI Initiative (ETH Zürich, EPFL, CSCS)",
+      "sitz": "Schweiz",
+      "veroeffentlicht": "2025-09; Version 1.5 seit 2026-07",
+      "parameter": "70 Mrd.; auch als 8 Mrd.",
+      "parameterMrd": 70,
+      "bedarfGb": 39,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text; ab Version 1.5 auch Bild und Audio",
+      "deutsch": "genannt",
+      "deutschHinweis": "Trainiert auf über 1.000 Sprachen, ausdrücklich auch Schweizerdeutsch.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "Vollständig offen: auch Trainingsdaten und Verfahren sind dokumentiert.",
+      "staerken": "Mehrsprachigkeit, Übersetzung, Transparenz",
+      "download": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B",
+      "quellen": [
+        {
+          "titel": "Swiss AI Initiative: Apertus",
+          "url": "https://www.swiss-ai.org/apertus"
+        },
+        {
+          "titel": "CSCS: Apertus 1.5",
+          "url": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "anbieter": "Z.ai",
+      "sitz": "China",
+      "veroeffentlicht": "2026-08",
+      "parameter": "320 Mrd. (18 Mrd. aktiv)",
+      "parameterMrd": 320,
+      "bedarfGb": 176,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text, Bild",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Die Modellkarte nennt Englisch und Chinesisch.",
+      "lizenz": "MIT",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "staerken": "Programmieren, Agenten, Dokumente",
+      "download": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "quellen": [
+        {
+          "titel": "Z.ai: GLM-5.3-Flash auf Hugging Face",
+          "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "anbieter": "DeepSeek",
+      "sitz": "China",
+      "veroeffentlicht": "2026-09",
+      "parameter": "552 Mrd. (8 bis 16 Mrd. aktiv)",
+      "parameterMrd": 552,
+      "bedarfGb": 304,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text, Bild",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "",
+      "lizenz": "MIT",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "staerken": "Lange Dokumente, Programmieren, Agenten",
+      "download": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "quellen": [
+        {
+          "titel": "DeepSeek: DeepSeek-V4.1-Flash (Ankündigung)",
+          "url": "https://api-docs.deepseek.com/news/news260910"
+        },
+        {
+          "titel": "NVIDIA: Modellkarte DeepSeek-V4.1-Flash (Parameter, Lizenz)",
+          "url": "https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash/modelcard"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "glm-5-3",
+      "name": "GLM-5.3",
+      "anbieter": "Z.ai",
+      "sitz": "China",
+      "veroeffentlicht": "2026-08",
+      "parameter": "753 Mrd. (rund 40 Mrd. aktiv)",
+      "parameterMrd": 753,
+      "bedarfGb": 414,
+      "bedarfBasis": "berechnet, 4 Bit",
+      "eingabe": "Text",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "",
+      "lizenz": "GLM-5.3 License",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Eigene Lizenz. Sehr große Hosting-Anbieter brauchen eine Sicherheitsprüfung durch Z.ai; für eigene Nutzung keine Einschränkung genannt.",
+      "staerken": "Programmieren, lange Aufgaben",
+      "download": "https://huggingface.co/zai-org/GLM-5.3",
+      "quellen": [
+        {
+          "titel": "Z.ai: GLM-5.3 auf Hugging Face",
+          "url": "https://huggingface.co/zai-org/GLM-5.3"
+        },
+        {
+          "titel": "NVIDIA: Modellkarte GLM-5.3 (Parameter, Lizenz)",
+          "url": "https://docs.api.nvidia.com/nim/reference/z-ai-glm-5-3"
+        },
+        {
+          "titel": "The New Stack: GLM-5.3 und die neue Lizenz (ergänzend)",
+          "url": "https://thenewstack.io/zai-glm-weights-license/"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "mistral-large-4",
+      "name": "Mistral Large 4",
+      "anbieter": "Mistral AI",
+      "sitz": "Frankreich",
+      "veroeffentlicht": "2026-10",
+      "parameter": "rund 1 Billion (49 Mrd. aktiv)",
+      "parameterMrd": 1050,
+      "bedarfGb": 610,
+      "bedarfBasis": "Dateigröße der 4-Bit-Fassung",
+      "eingabe": "Text, Bild",
+      "deutsch": "genannt",
+      "deutschHinweis": "Laut Mistral alle Amtssprachen der EU (Angabe aus Drittquelle).",
+      "lizenz": "Mistral Ecosystem Open-Weight License",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Abgewandelte MIT-Lizenz. Eigene Nutzung und Einbau in eigene Produkte frei; wer das Modell als Dienst für Dritte weiterverkauft, braucht eine eigene Vereinbarung.",
+      "staerken": "Allround, Bilder, Programmieren",
+      "download": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "quellen": [
+        {
+          "titel": "Mistral AI: Ankündigung der offenen Gewichte von Mistral Large 4",
+          "url": "https://mistral.ai/news/mistral-large-4-oss/"
+        },
+        {
+          "titel": "NVIDIA: Modellkarte Mistral Large 4",
+          "url": "https://docs.api.nvidia.com/nim/reference/mistralai-mistral-large-4-1t-a52b"
+        },
+        {
+          "titel": "Orcarouter: Dateigrößen der Mistral-Large-4-Fassungen (ergänzend)",
+          "url": "https://www.orcarouter.ai/blog/mistral-large-4-open-weights-licence"
+        },
+        {
+          "titel": "Sysart Consulting: Vergleich offener Modelle (Sprachen, ergänzend)",
+          "url": "https://sysart.consulting/insights/best-open-weight-llms-2026/"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "anbieter": "Amazon (Frontier Model Research)",
+      "sitz": "USA",
+      "veroeffentlicht": "2026-12",
+      "parameter": "1,1 Billionen (55 Mrd. aktiv)",
+      "parameterMrd": 1100,
+      "bedarfGb": 626,
+      "bedarfBasis": "Dateigröße der 4-Bit-Fassung",
+      "eingabe": "Text",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Die Modellkarte nennt Englisch.",
+      "lizenz": "Amazon Ergo Open-Weights License",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Kostenlos, kommerzielle Nutzung erlaubt; die Nutzungsrichtlinie von Amazon ist einzuhalten.",
+      "staerken": "Programmieren, Agenten",
+      "beitrag": "amazon-ergo-offene-gewichte",
+      "download": "https://huggingface.co/Amazon-FMR/Ergo",
+      "quellen": [
+        {
+          "titel": "Amazon: Modellkarte Amazon Ergo (Hugging Face)",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "muse-spark-open",
+      "name": "Muse Spark Open",
+      "anbieter": "Meta (Superintelligence Labs)",
+      "sitz": "USA",
+      "veroeffentlicht": "2026-10",
+      "parameter": "816 Mrd. (42 Mrd. aktiv)",
+      "parameterMrd": 816,
+      "bedarfGb": 700,
+      "bedarfBasis": "Anbieterangabe, 4-Bit-Fassung",
+      "eingabe": "Text, Bild, Video, Audio",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Trainiert auf über 100 Sprachen (Angabe aus Drittquelle).",
+      "lizenz": "Muse Model License",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Produkte müssen den Hinweis „Built with Muse Spark Open“ zeigen. Wer KI-Modelle als Dienst für Dritte anbietet und mehr als 20 Mio. US-Dollar Umsatz in zwölf Monaten hat, braucht eine eigene Vereinbarung mit Meta. Die Nutzungsrichtlinie der Lizenz schließt unter anderem militärische und nukleare Anwendungen, Spionage, Vorhaben unter den US-Rüstungsexportregeln (ITAR) sowie den Betrieb kritischer Infrastruktur, von Verkehrstechnik und schweren Maschinen aus.",
+      "staerken": "Allround, multimodal, Agenten",
+      "download": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+      "quellen": [
+        {
+          "titel": "Meta: Muse Model License mit Nutzungsrichtlinie (Anhang A)",
+          "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md"
+        },
+        {
+          "titel": "The New Stack: Meta ships Muse Spark Open (ergänzend)",
+          "url": "https://thenewstack.io/meta-muse-spark-open/"
+        },
+        {
+          "titel": "Yotta Labs: Speicherbedarf laut Modellkarte (ergänzend)",
+          "url": "https://www.yottalabs.ai/post/muse-spark-open-hardware-requirements-gpu-memory"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "anbieter": "Moonshot AI",
+      "sitz": "China",
+      "veroeffentlicht": "2026-11",
+      "parameter": "2,8 Billionen (104 Mrd. aktiv)",
+      "parameterMrd": 2800,
+      "bedarfGb": 1560,
+      "bedarfBasis": "Dateigröße von Kimi K3, gleiche Bauart",
+      "eingabe": "Text, Bild",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "",
+      "lizenz": "Kimi K3.1 Pro License",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Eigene Lizenz im Stil von MIT; Auflagen nur für große Anbieter von KI-Diensten und sehr große Anwendungen.",
+      "staerken": "Spitzenleistung bei Agenten und Programmieren",
+      "download": "https://huggingface.co/moonshotai/Kimi-K3.1-PRO",
+      "quellen": [
+        {
+          "titel": "Moonshot AI: Kimi-K3.1-Pro auf Hugging Face",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-PRO"
+        },
+        {
+          "titel": "NVIDIA: Modellkarte Kimi K3 (Parameter)",
+          "url": "https://build.nvidia.com/moonshotai/kimi-k3/modelcard"
+        },
+        {
+          "titel": "Simon Willison: Kimi K3, Größe der Gewichte (ergänzend)",
+          "url": "https://simonwillison.net/2026/jul/27/kimi-k3"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    }
+  ],
+  "spezialAufgaben": [
+    {
+      "id": "transkription",
+      "name": "Gespräche und Diktate abtippen",
+      "erklaerung": "Spracherkennung macht aus Aufnahmen Text, etwa für Protokolle oder Diktate. Die Aufnahme bleibt dabei im Haus."
+    },
+    {
+      "id": "dokumente",
+      "name": "Gescannte Dokumente lesen",
+      "erklaerung": "Dokumentenerkennung (OCR, optische Zeichenerkennung) macht aus Scans und Fotos durchsuchbaren Text, auch mit Tabellen."
+    },
+    {
+      "id": "suche",
+      "name": "In eigenen Dokumenten suchen",
+      "erklaerung": "Einbettungsmodelle (Embeddings) übersetzen Texte in Zahlenreihen. Damit findet eine Suche Unterlagen nach ihrer Bedeutung statt nach genauen Wörtern. Sie sind die Grundlage, wenn ein Sprachmodell aus Ihren eigenen Unterlagen antworten soll (Retrieval-Augmented Generation, RAG)."
+    },
+    {
+      "id": "uebersetzung",
+      "name": "Übersetzen",
+      "erklaerung": "Übersetzungsmodelle übertragen Texte zwischen Sprachen, ohne dass Inhalte an einen Clouddienst gehen."
+    }
+  ],
+  "spezialmodelle": [
+    {
+      "id": "whisper-large-v3-turbo",
+      "aufgabe": "transkription",
+      "name": "Whisper large-v3-turbo",
+      "anbieter": "OpenAI",
+      "sitz": "USA",
+      "veroeffentlicht": "2024-09",
+      "parameter": "0,8 Mrd.",
+      "dateiGb": 1.6,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Verbreitete Spracherkennung für Mitschriften; schnellere Fassung von Whisper large-v3",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Laut Modellkarte 99 Sprachen.",
+      "lizenz": "MIT",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "quellen": [
+        {
+          "titel": "OpenAI: Modellkarte Whisper large-v3-turbo (Hugging Face)",
+          "url": "https://huggingface.co/openai/whisper-large-v3-turbo"
+        },
+        {
+          "titel": "OpenAI: Whisper Model Card (GitHub)",
+          "url": "https://raw.githubusercontent.com/openai/whisper/main/model-card.md"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "voxtral-mini-realtime",
+      "aufgabe": "transkription",
+      "name": "Voxtral Mini 4B Realtime",
+      "anbieter": "Mistral AI",
+      "sitz": "Frankreich",
+      "veroeffentlicht": "2026-02",
+      "parameter": "rund 4 Mrd. (3,4 Mrd. Sprachmodell, 0,97 Mrd. Audio-Teil)",
+      "dateiGb": 8.9,
+      "dateiBasis": "Modelldatei laut Repository",
+      "einsatz": "Mitschrift in Echtzeit, etwa bei Besprechungen oder für Untertitel; laut Anbieter eine Grafikkarte mit mindestens 16 GB",
+      "deutsch": "genannt",
+      "deutschHinweis": "13 Sprachen; Deutsch ist in den Messwerten der Modellkarte ausgewiesen.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "quellen": [
+        {
+          "titel": "Mistral AI: Modellkarte Voxtral Mini 4B Realtime (Hugging Face)",
+          "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+        },
+        {
+          "titel": "Mistral AI: Voxtral Realtime, technischer Bericht (arXiv)",
+          "url": "https://arxiv.org/abs/2602.11298"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "cohere-transcribe-2",
+      "aufgabe": "transkription",
+      "name": "Cohere Transcribe 2",
+      "anbieter": "Cohere",
+      "sitz": "Kanada",
+      "veroeffentlicht": "2026-12",
+      "parameter": "2 Mrd.; auch als Nano mit 0,45 Mrd.",
+      "dateiGb": 4,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Spracherkennung für Mitschriften und Diktate; laut Anbieter mit Zeitstempeln je Wort und automatischer Erkennung der gesprochenen Sprache",
+      "deutsch": "genannt",
+      "deutschHinweis": "14 Sprachen; Deutsch steht ausdrücklich in der Sprachliste des Anbieters.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "quellen": [
+        {
+          "titel": "Cohere: Dokumentation Transcribe",
+          "url": "https://docs.cohere.com/docs/transcribe"
+        },
+        {
+          "titel": "Cohere: Modellkarte cohere-transcribe-03-2026 mit Hinweis auf Version 2.0 (Hugging Face)",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "paddleocr-vl",
+      "aufgabe": "dokumente",
+      "name": "PaddleOCR-VL-1.5",
+      "anbieter": "Baidu (PaddlePaddle)",
+      "sitz": "China",
+      "veroeffentlicht": "2026-01",
+      "parameter": "0,9 Mrd.",
+      "dateiGb": 2,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Liest Scans und Fotos von Dokumenten mit Tabellen, Formeln und Stempeln und gibt strukturierten Text aus",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Laut Modellkarte mehrsprachig, ohne Liste der Sprachen.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5",
+      "quellen": [
+        {
+          "titel": "PaddlePaddle: Modellkarte PaddleOCR-VL-1.5 (Hugging Face)",
+          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5"
+        },
+        {
+          "titel": "Baidu: PaddleOCR-VL-1.5, technischer Bericht (arXiv)",
+          "url": "https://arxiv.org/abs/2601.21957"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "bge-m3",
+      "aufgabe": "suche",
+      "name": "BGE-M3",
+      "anbieter": "Beijing Academy of Artificial Intelligence (BAAI)",
+      "sitz": "China",
+      "veroeffentlicht": "2024-02",
+      "parameter": "0,57 Mrd.",
+      "dateiGb": 2.3,
+      "dateiBasis": "Modelldatei laut Repository",
+      "einsatz": "Suche nach Bedeutung und nach Stichworten in einem Modell; verarbeitet auch lange Dokumente",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Laut Modellkarte mehr als 100 Sprachen.",
+      "lizenz": "MIT",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/BAAI/bge-m3",
+      "quellen": [
+        {
+          "titel": "BAAI: Modellkarte BGE-M3 (Hugging Face)",
+          "url": "https://huggingface.co/BAAI/bge-m3"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "qwen3-embedding",
+      "aufgabe": "suche",
+      "name": "Qwen3-Embedding (0,6B)",
+      "anbieter": "Alibaba Cloud (Qwen)",
+      "sitz": "China",
+      "veroeffentlicht": "2025-06",
+      "parameter": "0,6 Mrd.; die Familie umfasst auch 4 und 8 Mrd.",
+      "dateiGb": 1.2,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Suche in eigenen Dokumenten; dazu gibt es passende Modelle, die Treffer nachsortieren (Reranker)",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "Laut Anbieter mehr als 100 Sprachen.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "quellen": [
+        {
+          "titel": "Qwen: Qwen3 Embedding (Ankündigung)",
+          "url": "https://qwenlm.github.io/blog/qwen3-embedding"
+        },
+        {
+          "titel": "Alibaba: Qwen3 Embedding, technischer Bericht (arXiv)",
+          "url": "https://arxiv.org/abs/2506.05176"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "translategemma",
+      "aufgabe": "uebersetzung",
+      "name": "TranslateGemma (12B)",
+      "anbieter": "Google",
+      "sitz": "USA",
+      "veroeffentlicht": "2026-01",
+      "parameter": "12 Mrd.; die Familie umfasst auch 4 und 27 Mrd.",
+      "dateiGb": 24,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Übersetzung zwischen 55 Sprachen, auch von Text in Bildern; laut Google für Laptops ausgelegt",
+      "deutsch": "nicht ausdrücklich genannt",
+      "deutschHinweis": "55 Sprachen; die Modellkarte nennt sie nicht einzeln.",
+      "lizenz": "Gemma Terms of Use",
+      "lizenzArt": "auflagen",
+      "lizenzHinweis": "Eigene Nutzungsbedingungen von Google mit Nutzungsrichtlinie; der Download setzt die Zustimmung bei Hugging Face voraus.",
+      "download": "https://huggingface.co/google/translategemma-12b-it",
+      "quellen": [
+        {
+          "titel": "Google: TranslateGemma (Ankündigung)",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/"
+        },
+        {
+          "titel": "Google: Modellkarte TranslateGemma (Hugging Face)",
+          "url": "https://huggingface.co/google/translategemma-27b-it"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    },
+    {
+      "id": "eurollm-22b",
+      "aufgabe": "uebersetzung",
+      "name": "EuroLLM-22B-Instruct",
+      "anbieter": "UTTER-Konsortium (u. a. Unbabel, University of Edinburgh, Université Paris-Saclay)",
+      "sitz": "EU",
+      "veroeffentlicht": "2025-12",
+      "parameter": "22 Mrd.",
+      "dateiGb": 44,
+      "dateiBasis": "berechnet, 16 Bit",
+      "einsatz": "Allgemeines Sprachmodell für alle 24 EU-Amtssprachen mit Stärke beim Übersetzen; von der EU gefördert",
+      "deutsch": "genannt",
+      "deutschHinweis": "Deutsch gehört zu den 24 EU-Amtssprachen, die der technische Bericht aufzählt.",
+      "lizenz": "Apache 2.0",
+      "lizenzArt": "frei",
+      "lizenzHinweis": "",
+      "download": "https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512",
+      "quellen": [
+        {
+          "titel": "EuroLLM-22B, technischer Bericht (arXiv)",
+          "url": "https://arxiv.org/abs/2602.05879"
+        },
+        {
+          "titel": "European Open Source AI Index: EuroLLM (ergänzend)",
+          "url": "https://osai-index.eu/model/eurollm"
+        }
+      ],
+      "geprueft": "2026-12-11"
+    }
+  ]
+}

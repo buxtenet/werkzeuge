@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Wenn Sie diese Werkzeuge verwenden oder zitieren, nennen Sie bitte die Quelle wie folgt."
+title: "Buxtenet – Offene Werkzeuge zur Informationssicherheit"
+type: software
+authors:
+  - name: "Buxtenet Systemhaus GmbH & Co. KG"
+    website: "https://www.buxtenet.de/"
+    email: "kontakt@buxtenet.de"
+abstract: "Selbsttests und Daten, die auf buxtenet.de gepflegt werden, als eigenständige Pakete: NIS2-Check, KI-Reifegrad-Check, Fördermittel-Check und Übersicht offener KI-Modelle. Alle Werkzeuge laufen vollständig im Browser. Code unter MIT-Lizenz, Inhalte unter CC BY 4.0."
+license:
+  - MIT
+  - CC-BY-4.0
+url: "https://www.buxtenet.de/wissen/"
+repository-code: "https://github.com/buxtenet/werkzeuge"
+keywords:
+  - "NIS2"
+  - "BSI-Gesetz"
+  - "Informationssicherheit"
+  - "IT-Sicherheit"
+  - "KI-Einführung"
+  - "KI-Verordnung"
+  - "Fördermittel"
+  - "offene KI-Modelle"
+  - "Selbsttest"
+  - "Mittelstand"

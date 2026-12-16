@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Offene KI-Modelle: Was läuft auf welcher Hardware?</title>
+<meta name="description" content="Offene KI-Modelle zum Selbstbetrieb: Herkunft, Lizenz, Speicherbedarf und Passung für Arbeitsplatz, Serverschrank und Rechenzentrum. Mit Quellen je Eintrag." />
+<style>
+  :root { --navy: #0b1f35; --navy-600: #1d4f7a; --navy-50: #eef3f8; --amber: #c98a12; --ink: #1d2733; --ink-soft: #55606d; --line: #d5dde6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; background: #fff; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+  h1 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.9rem; line-height: 1.2; margin: 0 0 .6rem; }
+  .lead { color: var(--ink-soft); margin: 0 0 2rem; }
+  form { display: grid; gap: 1.4rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem 1.4rem 1rem; margin: 0; }
+  legend { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.15rem; color: var(--navy); padding: 0 .4rem; }
+  .hint { color: var(--ink-soft); font-size: .95rem; margin: .2rem 0 .6rem; }
+  .opt { display: flex; gap: .8rem; align-items: flex-start; padding: .55rem .4rem; border-radius: 6px; cursor: pointer; }
+  .opt:hover { background: var(--navy-50); }
+  .opt input { margin-top: .35rem; accent-color: var(--navy-600); }
+  .opt small { color: var(--ink-soft); font-size: .92rem; }
+  button { justify-self: start; font: inherit; font-weight: 600; color: #fff; background: var(--navy-600); border: 0; border-radius: 6px; padding: .75rem 1.4rem; cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--navy); }
+  .result { margin-top: 2.5rem; padding: 1.6rem; border: 2px solid var(--navy-600); border-radius: 6px; background: var(--navy-50); }
+  .result h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.5rem; margin: .2rem 0 .8rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--amber); font-weight: 700; margin: 0; }
+  .note { color: var(--ink-soft); font-size: .92rem; margin-top: 2rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; font-size: .9rem; color: var(--ink-soft); }
+  a { color: var(--navy-600); }
+  [tabindex="-1"]:focus { outline: none; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f1720; color: #e4e9ef; }
+    h1, legend, .result h2 { color: #f1f4f7; }
+    fieldset, footer { border-color: #2c3a4a; }
+    .opt:hover, .result { background: #16212d; }
+    .hint, .opt small, .note, footer, .lead { color: #a9b4c0; }
+    a { color: #8fb8e0; }
+  }
+  main { max-width: 60rem; }
+  .stand { border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 0 0 1.5rem; }
+  .modelle { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
+  .modell { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+  .modell h3, .modell h4 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+  .herkunft { color: var(--ink-soft); margin: .2rem 0 .6rem; font-size: .95rem; }
+  .ampel { list-style: none; padding: 0; margin: 0 0 .8rem; font-size: .92rem; }
+  .stufe--passt span { color: #2e7d32; } .stufe--knapp span { color: var(--amber); } .stufe--nein span, .stufe--verteilt span { color: #8a6d00; }
+  dl { display: grid; grid-template-columns: 6.8rem 1fr; gap: .3rem .8rem; margin: 0; font-size: .95rem; }
+  dt { font-weight: 600; } dd { margin: 0; }
+  .basis { color: var(--ink-soft); font-size: .88rem; } .zeile { display: block; }
+  .lizenz { font-size: .8rem; padding: .05rem .45rem; border-radius: 999px; border: 1px solid var(--line); }
+  .lizenz--frei { background: #e5f4e4; } .lizenz--auflagen { background: #f9eeda; }
+  .download { margin: .7rem 0 .3rem; } details { font-size: .9rem; }
+  h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); margin-top: 2.5rem; }
+  .aufgabe { margin-top: 1.8rem; }
+  @media (prefers-color-scheme: dark) { h2, .modell h3, .modell h4 { color: #f1f4f7; } .modell, .stand { border-color: #2c3a4a; } .lizenz { color: #1d2733; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Offene KI-Modelle: Was läuft auf welcher Hardware?</h1>
+  <p class="lead">Diese Modelle können Sie herunterladen und im eigenen Haus betreiben. Die Übersicht zeigt Herkunft, Lizenz und Speicherbedarf und ob ein Modell auf einen Arbeitsplatzrechner, einen Server im eigenen Schrank oder nur ins Rechenzentrum passt.</p>
+  <p class="stand"><strong>Stand: 11.12.2026.</strong> Neue Modellversionen erscheinen häufig. Die laufend gepflegte Fassung finden Sie auf <a href="https://www.buxtenet.de/wissen/ki-modelle/">buxtenet.de</a>.</p>
+
+  <h2>So lesen Sie die Übersicht</h2>
+  <p>Entscheidend für den eigenen Betrieb ist der Speicher: Das ganze Modell muss in den schnellen Speicher der Grafikeinheit passen.</p>
+  <ul>
+    <li><strong>Arbeitsplatz:</strong> Kompaktrechner mit gemeinsamem Speicher oder Workstation mit Profi-Grafikkarte. Speicherbudget rund 96 GB.</li>
+    <li><strong>Serverschrank:</strong> Ein Server im eigenen Schrank mit bis zu vier Rechenzentrums-GPUs zu je 80 GB. Speicherbudget rund 320 GB.</li>
+    <li><strong>Rechenzentrum:</strong> GPU-Server mit acht aktuellen Rechenzentrums-GPUs, zusammen rund 1 TB Grafikspeicher. Speicherbudget rund 1.000 GB.</li>
+  </ul>
+  <p>Der Speicherbedarf ist ein Richtwert für die kompakteste Fassung mit 4 Bit je Parameter, nach Angabe des Anbieters oder mit 0,55 GB je Milliarde Parameter gerechnet. Ein Modell „passt“, wenn es höchstens 80 Prozent des Budgets braucht; der Rest bleibt für lange Eingaben. Bis 100 Prozent wird es „knapp“. Die Übersicht bewertet keine Modellleistung und stellt keine Rangliste auf.</p>
+
+  <h2>Allgemeine Modelle</h2>
+  <ul class="modelle">
+    <li class="modell">
+      <h3>gpt-oss-20b</h3>
+      <p class="herkunft">OpenAI · USA</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>21 Mrd. gesamt (3,6 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 16 GB <span class="basis">(Anbieterangabe)</span></dd>
+        <dt>Eingabe</dt><dd>Text</dd>
+        <dt>Stärken</dt><dd>Schlussfolgern, Werkzeugnutzung</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt</dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0<span class="basis zeile">Zusätzlich gilt die Nutzungsrichtlinie von OpenAI für gpt-oss.</span></dd>
+        <dt>Erschienen</dt><dd>2025-08</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/openai/gpt-oss-20b">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/openai/gpt-oss-20b">OpenAI: gpt-oss-20b auf Hugging Face</a></li><li><a href="https://openai.com/index/gpt-oss-model-card">OpenAI: gpt-oss Model Card</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Gemma 4 (31B)</h3>
+      <p class="herkunft">Google DeepMind · USA</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>30,7 Mrd.; die Familie umfasst auch kleinere Größen für Laptops</dd>
+        <dt>Speicherbedarf</dt><dd>rund 17 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild, Video</dd>
+        <dt>Stärken</dt><dd>Allround, Bilder und Dokumente, Programmieren</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Laut Google mehr als 35 Sprachen direkt nutzbar, vortrainiert auf über 140 Sprachen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-04</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/google/gemma-4-31B-it">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://ai.google.dev/gemma/docs/core/model_card_4">Google: Gemma 4 Modellkarte</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Qwen4-35B-A3B</h3>
+      <p class="herkunft">Alibaba Cloud (Qwen) · China</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>57 Mrd. gesamt, davon 35 Mrd. Kernmodell (3 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 31 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild, Video</dd>
+        <dt>Stärken</dt><dd>Agenten, Programmieren, lange Dokumente</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Die Modellkarte nennt keine Sprachliste.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-12</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen: Qwen4-35B-A3B auf Hugging Face</a></li><li><a href="https://huggingface.co/blog/qwen4">Hugging Face mit dem Qwen-Team: Welcome Qwen 4</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Apertus 70B</h3>
+      <p class="herkunft">Swiss AI Initiative (ETH Zürich, EPFL, CSCS) · Schweiz</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>70 Mrd.; auch als 8 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 39 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text; ab Version 1.5 auch Bild und Audio</dd>
+        <dt>Stärken</dt><dd>Mehrsprachigkeit, Übersetzung, Transparenz</dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">Trainiert auf über 1.000 Sprachen, ausdrücklich auch Schweizerdeutsch.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0<span class="basis zeile">Vollständig offen: auch Trainingsdaten und Verfahren sind dokumentiert.</span></dd>
+        <dt>Erschienen</dt><dd>2025-09; Version 1.5 seit 2026-07</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/swiss-ai/Apertus-v1.5-70B">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://www.swiss-ai.org/apertus">Swiss AI Initiative: Apertus</a></li><li><a href="https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure">CSCS: Apertus 1.5</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>gpt-oss-120b</h3>
+      <p class="herkunft">OpenAI · USA</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>117 Mrd. gesamt (5,1 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 64 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text</dd>
+        <dt>Stärken</dt><dd>Schlussfolgern, Werkzeugnutzung</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt</dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0<span class="basis zeile">Zusätzlich gilt die Nutzungsrichtlinie von OpenAI für gpt-oss. Laut OpenAI passt das Modell auf eine GPU mit 80 GB.</span></dd>
+        <dt>Erschienen</dt><dd>2025-08</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/openai/gpt-oss-120b">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/openai/gpt-oss-120b">OpenAI: gpt-oss-120b auf Hugging Face</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Mistral Small 4</h3>
+      <p class="herkunft">Mistral AI · Frankreich</p>
+      <ul class="ampel">
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Arbeitsplatz: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>119 Mrd. (6,5 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 65 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild</dd>
+        <dt>Stärken</dt><dd>Allround mit Schlussfolgern, Bilder, Programmieren</dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">Deutsch laut Modellbibliothek eines Drittanbieters; Mistral selbst nennt das Modell mehrsprachig.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-03</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/mistralai/Mistral-Small-4-119B-2603">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://mistral.ai/news/mistral-small-4/">Mistral AI: Introducing Mistral Small 4</a></li><li><a href="https://docs.mistral.ai/models/mistral-small-4-0-26-03.md">Mistral AI: Dokumentation Mistral Small 4</a></li><li><a href="https://vast.ai/model/mistral-small-4-119b-2603">Vast.ai: Modellbibliothek Mistral Small 4 (Sprachen, ergänzend)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>GLM-5.3-Flash</h3>
+      <p class="herkunft">Z.ai · China</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Serverschrank: passt</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>320 Mrd. (18 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 176 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild</dd>
+        <dt>Stärken</dt><dd>Programmieren, Agenten, Dokumente</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Die Modellkarte nennt Englisch und Chinesisch.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> MIT</dd>
+        <dt>Erschienen</dt><dd>2026-08</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/zai-org/GLM-5.3-Flash">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/zai-org/GLM-5.3-Flash">Z.ai: GLM-5.3-Flash auf Hugging Face</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>DeepSeek-V4.1-Flash</h3>
+      <p class="herkunft">DeepSeek · China</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--knapp"><span aria-hidden="true">~</span> Serverschrank: knapp</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>552 Mrd. (8 bis 16 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 304 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild</dd>
+        <dt>Stärken</dt><dd>Lange Dokumente, Programmieren, Agenten</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt</dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> MIT</dd>
+        <dt>Erschienen</dt><dd>2026-09</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://api-docs.deepseek.com/news/news260910">DeepSeek: DeepSeek-V4.1-Flash (Ankündigung)</a></li><li><a href="https://build.nvidia.com/deepseek-ai/deepseek-v4.1-flash/modelcard">NVIDIA: Modellkarte DeepSeek-V4.1-Flash (Parameter, Lizenz)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>GLM-5.3</h3>
+      <p class="herkunft">Z.ai · China</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Serverschrank: passt nicht</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>753 Mrd. (rund 40 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 414 GB <span class="basis">(berechnet, 4 Bit)</span></dd>
+        <dt>Eingabe</dt><dd>Text</dd>
+        <dt>Stärken</dt><dd>Programmieren, lange Aufgaben</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt</dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> GLM-5.3 License<span class="basis zeile">Eigene Lizenz. Sehr große Hosting-Anbieter brauchen eine Sicherheitsprüfung durch Z.ai; für eigene Nutzung keine Einschränkung genannt.</span></dd>
+        <dt>Erschienen</dt><dd>2026-08</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/zai-org/GLM-5.3">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/zai-org/GLM-5.3">Z.ai: GLM-5.3 auf Hugging Face</a></li><li><a href="https://docs.api.nvidia.com/nim/reference/z-ai-glm-5-3">NVIDIA: Modellkarte GLM-5.3 (Parameter, Lizenz)</a></li><li><a href="https://thenewstack.io/zai-glm-weights-license/">The New Stack: GLM-5.3 und die neue Lizenz (ergänzend)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Mistral Large 4</h3>
+      <p class="herkunft">Mistral AI · Frankreich</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Serverschrank: passt nicht</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>rund 1 Billion (49 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 610 GB <span class="basis">(Dateigröße der 4-Bit-Fassung)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild</dd>
+        <dt>Stärken</dt><dd>Allround, Bilder, Programmieren</dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">Laut Mistral alle Amtssprachen der EU (Angabe aus Drittquelle).</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> Mistral Ecosystem Open-Weight License<span class="basis zeile">Abgewandelte MIT-Lizenz. Eigene Nutzung und Einbau in eigene Produkte frei; wer das Modell als Dienst für Dritte weiterverkauft, braucht eine eigene Vereinbarung.</span></dd>
+        <dt>Erschienen</dt><dd>2026-10</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://mistral.ai/news/mistral-large-4-oss/">Mistral AI: Ankündigung der offenen Gewichte von Mistral Large 4</a></li><li><a href="https://docs.api.nvidia.com/nim/reference/mistralai-mistral-large-4-1t-a52b">NVIDIA: Modellkarte Mistral Large 4</a></li><li><a href="https://www.orcarouter.ai/blog/mistral-large-4-open-weights-licence">Orcarouter: Dateigrößen der Mistral-Large-4-Fassungen (ergänzend)</a></li><li><a href="https://sysart.consulting/insights/best-open-weight-llms-2026/">Sysart Consulting: Vergleich offener Modelle (Sprachen, ergänzend)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Amazon Ergo</h3>
+      <p class="herkunft">Amazon (Frontier Model Research) · USA</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Serverschrank: passt nicht</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>1,1 Billionen (55 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 626 GB <span class="basis">(Dateigröße der 4-Bit-Fassung)</span></dd>
+        <dt>Eingabe</dt><dd>Text</dd>
+        <dt>Stärken</dt><dd>Programmieren, Agenten</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Die Modellkarte nennt Englisch.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> Amazon Ergo Open-Weights License<span class="basis zeile">Kostenlos, kommerzielle Nutzung erlaubt; die Nutzungsrichtlinie von Amazon ist einzuhalten.</span></dd>
+        <dt>Erschienen</dt><dd>2026-12</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/Amazon-FMR/Ergo">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon: Modellkarte Amazon Ergo (Hugging Face)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Muse Spark Open</h3>
+      <p class="herkunft">Meta (Superintelligence Labs) · USA</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Serverschrank: passt nicht</li>
+        <li class="stufe stufe--passt"><span aria-hidden="true">✓</span> Rechenzentrum: passt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>816 Mrd. (42 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 700 GB <span class="basis">(Anbieterangabe, 4-Bit-Fassung)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild, Video, Audio</dd>
+        <dt>Stärken</dt><dd>Allround, multimodal, Agenten</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Trainiert auf über 100 Sprachen (Angabe aus Drittquelle).</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> Muse Model License<span class="basis zeile">Produkte müssen den Hinweis „Built with Muse Spark Open“ zeigen. Wer KI-Modelle als Dienst für Dritte anbietet und mehr als 20 Mio. US-Dollar Umsatz in zwölf Monaten hat, braucht eine eigene Vereinbarung mit Meta. Die Nutzungsrichtlinie der Lizenz schließt unter anderem militärische und nukleare Anwendungen, Spionage, Vorhaben unter den US-Rüstungsexportregeln (ITAR) sowie den Betrieb kritischer Infrastruktur, von Verkehrstechnik und schweren Maschinen aus.</span></dd>
+        <dt>Erschienen</dt><dd>2026-10</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md">Meta: Muse Model License mit Nutzungsrichtlinie (Anhang A)</a></li><li><a href="https://thenewstack.io/meta-muse-spark-open/">The New Stack: Meta ships Muse Spark Open (ergänzend)</a></li><li><a href="https://www.yottalabs.ai/post/muse-spark-open-hardware-requirements-gpu-memory">Yotta Labs: Speicherbedarf laut Modellkarte (ergänzend)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h3>Kimi K3.1 Pro</h3>
+      <p class="herkunft">Moonshot AI · China</p>
+      <ul class="ampel">
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Arbeitsplatz: passt nicht</li>
+        <li class="stufe stufe--nein"><span aria-hidden="true">✕</span> Serverschrank: passt nicht</li>
+        <li class="stufe stufe--verteilt"><span aria-hidden="true">⇄</span> Rechenzentrum: nur auf mehrere Server verteilt</li>
+      </ul>
+      <dl>
+        <dt>Größe</dt><dd>2,8 Billionen (104 Mrd. aktiv)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 1.560 GB <span class="basis">(Dateigröße von Kimi K3, gleiche Bauart)</span></dd>
+        <dt>Eingabe</dt><dd>Text, Bild</dd>
+        <dt>Stärken</dt><dd>Spitzenleistung bei Agenten und Programmieren</dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt</dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> Kimi K3.1 Pro License<span class="basis zeile">Eigene Lizenz im Stil von MIT; Auflagen nur für große Anbieter von KI-Diensten und sehr große Anwendungen.</span></dd>
+        <dt>Erschienen</dt><dd>2026-11</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/moonshotai/Kimi-K3.1-PRO">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/moonshotai/Kimi-K3.1-PRO">Moonshot AI: Kimi-K3.1-Pro auf Hugging Face</a></li><li><a href="https://build.nvidia.com/moonshotai/kimi-k3/modelcard">NVIDIA: Modellkarte Kimi K3 (Parameter)</a></li><li><a href="https://simonwillison.net/2026/jul/27/kimi-k3">Simon Willison: Kimi K3, Größe der Gewichte (ergänzend)</a></li></ul></details>
+    </li>
+  </ul>
+
+  <h2>Spezialmodelle für typische Aufgaben</h2>
+  <p>Angegeben ist hier die Größe der Modelldatei laut offiziellem Repository, ohne solche Angabe 2 GB je Milliarde Parameter. Die Werte sind nicht mit dem 4-Bit-Richtwert oben vergleichbar.</p>
+  <h3 class="aufgabe">Gespräche und Diktate abtippen</h3>
+  <p>Spracherkennung macht aus Aufnahmen Text, etwa für Protokolle oder Diktate. Die Aufnahme bleibt dabei im Haus.</p>
+  <ul class="modelle">
+    <li class="modell">
+      <h4>Whisper large-v3-turbo</h4>
+      <p class="herkunft">OpenAI · USA</p>
+      <p>Verbreitete Spracherkennung für Mitschriften; schnellere Fassung von Whisper large-v3</p>
+      <dl>
+        <dt>Größe</dt><dd>0,8 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 1,6 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Laut Modellkarte 99 Sprachen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> MIT</dd>
+        <dt>Erschienen</dt><dd>2024-09</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/openai/whisper-large-v3-turbo">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/openai/whisper-large-v3-turbo">OpenAI: Modellkarte Whisper large-v3-turbo (Hugging Face)</a></li><li><a href="https://raw.githubusercontent.com/openai/whisper/main/model-card.md">OpenAI: Whisper Model Card (GitHub)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h4>Cohere Transcribe 2</h4>
+      <p class="herkunft">Cohere · Kanada</p>
+      <p>Spracherkennung für Mitschriften und Diktate; laut Anbieter mit Zeitstempeln je Wort und automatischer Erkennung der gesprochenen Sprache</p>
+      <dl>
+        <dt>Größe</dt><dd>2 Mrd.; auch als Nano mit 0,45 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 4 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">14 Sprachen; Deutsch steht ausdrücklich in der Sprachliste des Anbieters.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-12</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://docs.cohere.com/docs/transcribe">Cohere: Dokumentation Transcribe</a></li><li><a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">Cohere: Modellkarte cohere-transcribe-03-2026 mit Hinweis auf Version 2.0 (Hugging Face)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h4>Voxtral Mini 4B Realtime</h4>
+      <p class="herkunft">Mistral AI · Frankreich</p>
+      <p>Mitschrift in Echtzeit, etwa bei Besprechungen oder für Untertitel; laut Anbieter eine Grafikkarte mit mindestens 16 GB</p>
+      <dl>
+        <dt>Größe</dt><dd>rund 4 Mrd. (3,4 Mrd. Sprachmodell, 0,97 Mrd. Audio-Teil)</dd>
+        <dt>Speicherbedarf</dt><dd>rund 8,9 GB <span class="basis">(Modelldatei laut Repository)</span></dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">13 Sprachen; Deutsch ist in den Messwerten der Modellkarte ausgewiesen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-02</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602">Mistral AI: Modellkarte Voxtral Mini 4B Realtime (Hugging Face)</a></li><li><a href="https://arxiv.org/abs/2602.11298">Mistral AI: Voxtral Realtime, technischer Bericht (arXiv)</a></li></ul></details>
+    </li>
+  </ul>
+  <h3 class="aufgabe">Gescannte Dokumente lesen</h3>
+  <p>Dokumentenerkennung (OCR, optische Zeichenerkennung) macht aus Scans und Fotos durchsuchbaren Text, auch mit Tabellen.</p>
+  <ul class="modelle">
+    <li class="modell">
+      <h4>PaddleOCR-VL-1.5</h4>
+      <p class="herkunft">Baidu (PaddlePaddle) · China</p>
+      <p>Liest Scans und Fotos von Dokumenten mit Tabellen, Formeln und Stempeln und gibt strukturierten Text aus</p>
+      <dl>
+        <dt>Größe</dt><dd>0,9 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 2 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Laut Modellkarte mehrsprachig, ohne Liste der Sprachen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2026-01</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5">PaddlePaddle: Modellkarte PaddleOCR-VL-1.5 (Hugging Face)</a></li><li><a href="https://arxiv.org/abs/2601.21957">Baidu: PaddleOCR-VL-1.5, technischer Bericht (arXiv)</a></li></ul></details>
+    </li>
+  </ul>
+  <h3 class="aufgabe">In eigenen Dokumenten suchen</h3>
+  <p>Einbettungsmodelle (Embeddings) übersetzen Texte in Zahlenreihen. Damit findet eine Suche Unterlagen nach ihrer Bedeutung statt nach genauen Wörtern. Sie sind die Grundlage, wenn ein Sprachmodell aus Ihren eigenen Unterlagen antworten soll (Retrieval-Augmented Generation, RAG).</p>
+  <ul class="modelle">
+    <li class="modell">
+      <h4>Qwen3-Embedding (0,6B)</h4>
+      <p class="herkunft">Alibaba Cloud (Qwen) · China</p>
+      <p>Suche in eigenen Dokumenten; dazu gibt es passende Modelle, die Treffer nachsortieren (Reranker)</p>
+      <dl>
+        <dt>Größe</dt><dd>0,6 Mrd.; die Familie umfasst auch 4 und 8 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 1,2 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Laut Anbieter mehr als 100 Sprachen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2025-06</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/Qwen/Qwen3-Embedding-0.6B">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://qwenlm.github.io/blog/qwen3-embedding">Qwen: Qwen3 Embedding (Ankündigung)</a></li><li><a href="https://arxiv.org/abs/2506.05176">Alibaba: Qwen3 Embedding, technischer Bericht (arXiv)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h4>BGE-M3</h4>
+      <p class="herkunft">Beijing Academy of Artificial Intelligence (BAAI) · China</p>
+      <p>Suche nach Bedeutung und nach Stichworten in einem Modell; verarbeitet auch lange Dokumente</p>
+      <dl>
+        <dt>Größe</dt><dd>0,57 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 2,3 GB <span class="basis">(Modelldatei laut Repository)</span></dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">Laut Modellkarte mehr als 100 Sprachen.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> MIT</dd>
+        <dt>Erschienen</dt><dd>2024-02</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/BAAI/bge-m3">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://huggingface.co/BAAI/bge-m3">BAAI: Modellkarte BGE-M3 (Hugging Face)</a></li></ul></details>
+    </li>
+  </ul>
+  <h3 class="aufgabe">Übersetzen</h3>
+  <p>Übersetzungsmodelle übertragen Texte zwischen Sprachen, ohne dass Inhalte an einen Clouddienst gehen.</p>
+  <ul class="modelle">
+    <li class="modell">
+      <h4>TranslateGemma (12B)</h4>
+      <p class="herkunft">Google · USA</p>
+      <p>Übersetzung zwischen 55 Sprachen, auch von Text in Bildern; laut Google für Laptops ausgelegt</p>
+      <dl>
+        <dt>Größe</dt><dd>12 Mrd.; die Familie umfasst auch 4 und 27 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 24 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>nicht ausdrücklich genannt<span class="basis zeile">55 Sprachen; die Modellkarte nennt sie nicht einzeln.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--auflagen">mit Auflagen</span> Gemma Terms of Use<span class="basis zeile">Eigene Nutzungsbedingungen von Google mit Nutzungsrichtlinie; der Download setzt die Zustimmung bei Hugging Face voraus.</span></dd>
+        <dt>Erschienen</dt><dd>2026-01</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/google/translategemma-12b-it">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/">Google: TranslateGemma (Ankündigung)</a></li><li><a href="https://huggingface.co/google/translategemma-27b-it">Google: Modellkarte TranslateGemma (Hugging Face)</a></li></ul></details>
+    </li>
+    <li class="modell">
+      <h4>EuroLLM-22B-Instruct</h4>
+      <p class="herkunft">UTTER-Konsortium (u. a. Unbabel, University of Edinburgh, Université Paris-Saclay) · EU</p>
+      <p>Allgemeines Sprachmodell für alle 24 EU-Amtssprachen mit Stärke beim Übersetzen; von der EU gefördert</p>
+      <dl>
+        <dt>Größe</dt><dd>22 Mrd.</dd>
+        <dt>Speicherbedarf</dt><dd>rund 44 GB <span class="basis">(berechnet, 16 Bit)</span></dd>
+        <dt>Deutsch</dt><dd>genannt<span class="basis zeile">Deutsch gehört zu den 24 EU-Amtssprachen, die der technische Bericht aufzählt.</span></dd>
+        <dt>Lizenz</dt><dd><span class="lizenz lizenz--frei">frei</span> Apache 2.0</dd>
+        <dt>Erschienen</dt><dd>2025-12</dd>
+      </dl>
+      <p class="download"><a href="https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512">Herunterladen</a> <span class="basis">offizielles Repository des Anbieters bei Hugging Face</span></p>
+      <details><summary>Quellen (geprüft am 11.12.2026)</summary><ul><li><a href="https://arxiv.org/abs/2602.05879">EuroLLM-22B, technischer Bericht (arXiv)</a></li><li><a href="https://osai-index.eu/model/eurollm">European Open Source AI Index: EuroLLM (ergänzend)</a></li></ul></details>
+    </li>
+  </ul>
+
+  <h2>Datenschutz und Lizenz</h2>
+  <p>Datenschutz hängt am Betrieb, nicht am Modell: Läuft ein Modell auf Ihrer eigenen Hardware, verlassen Ihre Eingaben das Haus nicht. Die Herkunft bleibt trotzdem wichtig, weil sie Trainingsdaten und Antwortverhalten prägt. Testen Sie ein Modell mit Ihren eigenen Aufgaben, bevor Sie es einsetzen.</p>
+  <p>„Frei“ heißt Apache 2.0 oder MIT. „Mit Auflagen“ heißt eigene Lizenz des Anbieters, meist mit Nutzungsrichtlinie. Lesen Sie den Lizenztext vor dem Einsatz.</p>
+
+  <p class="note">Die Übersicht ist eine Orientierung, keine Kaufberatung. Die Angaben stammen aus den Modellkarten und Ankündigungen der Anbieter; ergänzende Quellen sind gekennzeichnet.</p>
+
+  <footer>
+    Übersicht offener KI-Modelle von <a href="https://www.buxtenet.de/">Buxtenet Systemhaus</a> · gepflegte Fassung: <a href="https://www.buxtenet.de/wissen/ki-modelle/">buxtenet.de/wissen/ki-modelle</a> · Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code unter MIT-Lizenz
+  </footer>
+</main>
+</body>
+</html>

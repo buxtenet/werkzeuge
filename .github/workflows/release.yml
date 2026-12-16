@@ -1,0 +1,23 @@
+# Erzeugt aus einer Versionsmarke (vJJJJ.MM.TT) ein Release. Zenodo archiviert jedes Release mit DOI.
+# Diese Datei wird aus buxtenet.de erzeugt; Änderungen hier werden beim nächsten Abgleich überschrieben.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Stand ${TAG#v}" \
+            --notes "Automatisch erzeugter Stand der offenen Werkzeuge von buxtenet.de: NIS2-Check, KI-Reifegrad-Check, Fördermittel-Check, Übersicht offener KI-Modelle. Code unter MIT-Lizenz, Inhalte unter CC BY 4.0."
