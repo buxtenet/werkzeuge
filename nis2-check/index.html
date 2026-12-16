@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NIS2-Check: Betrifft das Gesetz Ihr Unternehmen?</title>
+<meta name="description" content="Selbsttest zur ersten Einschätzung, ob ein Unternehmen unter das NIS2-Umsetzungsgesetz fällt. Läuft vollständig im Browser." />
+<style>
+  :root { --navy: #0b1f35; --navy-600: #1d4f7a; --navy-50: #eef3f8; --amber: #c98a12; --ink: #1d2733; --ink-soft: #55606d; --line: #d5dde6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); line-height: 1.55; background: #fff; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+  h1 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.9rem; line-height: 1.2; margin: 0 0 .6rem; }
+  .lead { color: var(--ink-soft); margin: 0 0 2rem; }
+  form { display: grid; gap: 1.4rem; }
+  fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 1.2rem 1.4rem 1rem; margin: 0; }
+  legend { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.15rem; color: var(--navy); padding: 0 .4rem; }
+  .hint { color: var(--ink-soft); font-size: .95rem; margin: .2rem 0 .6rem; }
+  .opt { display: flex; gap: .8rem; align-items: flex-start; padding: .55rem .4rem; border-radius: 6px; cursor: pointer; }
+  .opt:hover { background: var(--navy-50); }
+  .opt input { margin-top: .35rem; accent-color: var(--navy-600); }
+  .opt small { color: var(--ink-soft); font-size: .92rem; }
+  button { justify-self: start; font: inherit; font-weight: 600; color: #fff; background: var(--navy-600); border: 0; border-radius: 6px; padding: .75rem 1.4rem; cursor: pointer; }
+  button:hover, button:focus-visible { background: var(--navy); }
+  .result { margin-top: 2.5rem; padding: 1.6rem; border: 2px solid var(--navy-600); border-radius: 6px; background: var(--navy-50); }
+  .result h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); font-size: 1.5rem; margin: .2rem 0 .8rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--amber); font-weight: 700; margin: 0; }
+  .note { color: var(--ink-soft); font-size: .92rem; margin-top: 2rem; }
+  footer { border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 1rem; font-size: .9rem; color: var(--ink-soft); }
+  a { color: var(--navy-600); }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f1720; color: #e4e9ef; }
+    h1, legend, .result h2 { color: #f1f4f7; }
+    fieldset, footer { border-color: #2c3a4a; }
+    .opt:hover, .result { background: #16212d; }
+    .hint, .opt small, .note, footer, .lead { color: #a9b4c0; }
+    a { color: #8fb8e0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>NIS2-Check: Betrifft das Gesetz Ihr Unternehmen?</h1>
+  <p class="lead">Sechs Fragen, zwei Minuten. Die Auswertung läuft vollständig in Ihrem Browser, es werden keine Daten übertragen.</p>
+  <noscript><p class="note">Der Check wertet Ihre Antworten im Browser aus und benötigt dafür JavaScript.</p></noscript>
+  <form id="nis2" method="dialog">
+
+      <fieldset>
+        <legend>1. In welchem Bereich ist Ihr Unternehmen tätig?</legend>
+        <p class="hint">Der Check ist für Unternehmen gebaut. Für Bundesbehörden und andere Einrichtungen der Bundesverwaltung gelten eigene Regeln (§ 29 BSIG). Kommunale Betriebe, die Leistungen gegen Entgelt anbieten, etwa Stadtwerke, beantworten die Fragen wie ein Unternehmen. Für die übrigen Verwaltungen von Ländern und Kommunen ist das jeweilige Landesrecht maßgeblich.</p>
+        <label class="opt"><input type="radio" name="sektor" value="hoch" required /> <span><strong>Sektor mit hoher Kritikalität</strong><br /><small>z. B. Energie, Verkehr, Banken und Finanzmarkt, Gesundheit, Trinkwasser und Abwasser, digitale Infrastruktur, IKT-Dienste für Unternehmen, Weltraum</small></span></label>
+        <label class="opt"><input type="radio" name="sektor" value="sonstig" /> <span><strong>Sonstiger kritischer Sektor</strong><br /><small>z. B. Post und Kurier, Abfall, Chemie, Lebensmittel, Herstellung von Maschinen, Fahrzeugen, Elektronik oder Medizinprodukten, Online-Marktplätze und Suchmaschinen, Forschung</small></span></label>
+        <label class="opt"><input type="radio" name="sektor" value="nein" /> <span><strong>Keiner dieser Bereiche</strong></span></label>
+        <label class="opt"><input type="radio" name="sektor" value="unsicher" /> <span><strong>Ich bin unsicher</strong></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Trifft einer dieser Sonderfälle zu?</legend>
+        <p class="hint">Betreiber einer kritischen Anlage (KRITIS), Vertrauensdiensteanbieter (qualifiziert oder nicht), Top-Level-Domain-Registry, DNS-Diensteanbieter oder Anbieter öffentlicher Telekommunikationsnetze oder -dienste</p>
+        <label class="opt"><input type="radio" name="sonder" value="ja" required /> <span>Ja</span></label>
+        <label class="opt"><input type="radio" name="sonder" value="nein" /> <span>Nein</span></label>
+        <label class="opt"><input type="radio" name="sonder" value="unsicher" /> <span>Unsicher</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Wie viele Beschäftigte hat Ihr Unternehmen?</legend>
+        <p class="hint">Gilt auch für Umsatz und Bilanzsumme: Gehört Ihr Unternehmen zu einer Gruppe, zählen Partner- und verbundene Unternehmen grundsätzlich mit.</p>
+        <label class="opt"><input type="radio" name="ma" value="0" required /> <span>Weniger als 50</span></label>
+        <label class="opt"><input type="radio" name="ma" value="1" /> <span>50 bis 249</span></label>
+        <label class="opt"><input type="radio" name="ma" value="2" /> <span>250 oder mehr</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Wie hoch ist der Jahresumsatz?</legend>
+        <label class="opt"><input type="radio" name="umsatz" value="0" required /> <span>Bis 10 Mio. €</span></label>
+        <label class="opt"><input type="radio" name="umsatz" value="1" /> <span>Über 10 bis 50 Mio. €</span></label>
+        <label class="opt"><input type="radio" name="umsatz" value="2" /> <span>Über 50 Mio. €</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Wie hoch ist die Jahresbilanzsumme?</legend>
+        <label class="opt"><input type="radio" name="bilanz" value="0" required /> <span>Bis 10 Mio. €</span></label>
+        <label class="opt"><input type="radio" name="bilanz" value="1" /> <span>Über 10 bis 43 Mio. €</span></label>
+        <label class="opt"><input type="radio" name="bilanz" value="2" /> <span>Über 43 Mio. €</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Arbeiten Sie als Dienstleister oder Zulieferer für Unternehmen, die betroffen sein könnten?</legend>
+        <label class="opt"><input type="radio" name="liefer" value="ja" required /> <span>Ja</span></label>
+        <label class="opt"><input type="radio" name="liefer" value="nein" /> <span>Nein</span></label>
+      </fieldset>
+
+    <div><button type="submit">Auswerten</button></div>
+    <p class="hint" id="nis2-missing" role="alert" hidden>Bitte beantworten Sie alle sechs Fragen.</p>
+  </form>
+
+  <div id="nis2-result" class="result" hidden>
+    <p class="eyebrow">Erste Einschätzung</p>
+    <h2 id="nis2-title" tabindex="-1"></h2>
+    <p id="nis2-text"></p>
+    <p id="nis2-supply" hidden>Als Zulieferer oder Dienstleister betroffener Unternehmen werden Sie die Anforderungen sehr wahrscheinlich über Verträge und Lieferantenbewertungen zu spüren bekommen. Ein nachweisbares Sicherheitsniveau wird damit zum Wettbewerbsvorteil.</p>
+  </div>
+
+  <p class="note">Dieser Check ist eine vereinfachte, unverbindliche Orientierung auf Basis der allgemeinen Schwellenwerte und ersetzt keine Einzelfallprüfung oder Rechtsberatung. Sonderregeln, etwa für Konzernverbünde, vernachlässigbare Geschäftstätigkeiten oder einzelne Einrichtungsarten, sind nicht abgebildet.</p>
+  <p class="note">Quellen: <a href="https://www.gesetze-im-internet.de/bsig_2025/__28.html">§ 28 BSIG – Besonders wichtige Einrichtungen und wichtige Einrichtungen</a> · <a href="https://www.gesetze-im-internet.de/bsig_2025/__29.html">§ 29 BSIG – Einrichtungen der Bundesverwaltung</a> · <a href="https://www.gesetze-im-internet.de/bsig_2025/">Anlagen 1 und 2 zum BSIG – Sektoren</a> · <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32003H0361">Empfehlung 2003/361/EG – Definition der KMU</a>. Stand der Daten: 16.12.2026.</p>
+
+  <footer>
+    NIS2-Check von <a href="https://www.buxtenet.de/">Buxtenet Systemhaus</a> · gepflegte Fassung: <a href="https://www.buxtenet.de/wissen/nis2-check/">buxtenet.de/wissen/nis2-check</a> · Inhalte unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Code unter MIT-Lizenz
+  </footer>
+</main>
+<script>
+// Auswertung des NIS2-Checks. Reine Funktion ohne Bezug zur Website:
+// dieselbe Datei nutzen die Seite /wissen/nis2-check/ und das Open-Source-Paket.
+// Größenklassen nach Empfehlung 2003/361/EG: Beschäftigte ODER (Umsatz UND Bilanzsumme).
+
+/** Pflichtfragen in der Reihenfolge des Checks */
+const FRAGEN = ['sektor', 'sonder', 'ma', 'umsatz', 'bilanz', 'liefer'];
+
+/**
+ * @param {Record<string, string>} a Antworten, Schlüssel wie FRAGEN
+ * @returns {{ ergebnis: string, gross: boolean, mittel: boolean, zulieferer: boolean } | null}
+ *          null, wenn eine Frage fehlt
+ */
+function auswerten(a) {
+  if (FRAGEN.some((k) => !a[k])) return null;
+  const ma = Number(a.ma), um = Number(a.umsatz), bi = Number(a.bilanz);
+  const gross = ma >= 2 || (um >= 2 && bi >= 2);
+  const mittel = !gross && (ma >= 1 || (um >= 1 && bi >= 1));
+
+  let ergebnis;
+  if (a.sonder === 'ja') ergebnis = 'sonderfall';
+  else if (a.sektor === 'unsicher' || a.sonder === 'unsicher') ergebnis = 'unsicher';
+  else if (a.sektor === 'hoch' && gross) ergebnis = 'besondersWichtig';
+  else if ((a.sektor === 'hoch' && mittel) || (a.sektor === 'sonstig' && (gross || mittel))) ergebnis = 'wichtig';
+  else if (a.sektor === 'nein') ergebnis = 'keinSektor';
+  else ergebnis = 'unterSchwelle';
+
+  return { ergebnis, gross, mittel, zulieferer: a.liefer === 'ja' };
+}
+
+const DATEN = {"stand":"2026-12-16","titel":"NIS2-Check: Betrifft das Gesetz Ihr Unternehmen?","fragen":[{"name":"sektor","frage":"In welchem Bereich ist Ihr Unternehmen tätig?","hinweis":"Der Check ist für Unternehmen gebaut. Für Bundesbehörden und andere Einrichtungen der Bundesverwaltung gelten eigene Regeln (§ 29 BSIG). Kommunale Betriebe, die Leistungen gegen Entgelt anbieten, etwa Stadtwerke, beantworten die Fragen wie ein Unternehmen. Für die übrigen Verwaltungen von Ländern und Kommunen ist das jeweilige Landesrecht maßgeblich.","optionen":[{"wert":"hoch","titel":"Sektor mit hoher Kritikalität","beschreibung":"z. B. Energie, Verkehr, Banken und Finanzmarkt, Gesundheit, Trinkwasser und Abwasser, digitale Infrastruktur, IKT-Dienste für Unternehmen, Weltraum"},{"wert":"sonstig","titel":"Sonstiger kritischer Sektor","beschreibung":"z. B. Post und Kurier, Abfall, Chemie, Lebensmittel, Herstellung von Maschinen, Fahrzeugen, Elektronik oder Medizinprodukten, Online-Marktplätze und Suchmaschinen, Forschung"},{"wert":"nein","titel":"Keiner dieser Bereiche"},{"wert":"unsicher","titel":"Ich bin unsicher"}]},{"name":"sonder","frage":"Trifft einer dieser Sonderfälle zu?","hinweis":"Betreiber einer kritischen Anlage (KRITIS), Vertrauensdiensteanbieter (qualifiziert oder nicht), Top-Level-Domain-Registry, DNS-Diensteanbieter oder Anbieter öffentlicher Telekommunikationsnetze oder -dienste","optionen":[{"wert":"ja","titel":"Ja","schlicht":true},{"wert":"nein","titel":"Nein","schlicht":true},{"wert":"unsicher","titel":"Unsicher","schlicht":true}]},{"name":"ma","frage":"Wie viele Beschäftigte hat Ihr Unternehmen?","hinweis":"Gilt auch für Umsatz und Bilanzsumme: Gehört Ihr Unternehmen zu einer Gruppe, zählen Partner- und verbundene Unternehmen grundsätzlich mit.","optionen":[{"wert":"0","titel":"Weniger als 50","schlicht":true},{"wert":"1","titel":"50 bis 249","schlicht":true},{"wert":"2","titel":"250 oder mehr","schlicht":true}]},{"name":"umsatz","frage":"Wie hoch ist der Jahresumsatz?","optionen":[{"wert":"0","titel":"Bis 10 Mio. €","schlicht":true},{"wert":"1","titel":"Über 10 bis 50 Mio. €","schlicht":true},{"wert":"2","titel":"Über 50 Mio. €","schlicht":true}]},{"name":"bilanz","frage":"Wie hoch ist die Jahresbilanzsumme?","optionen":[{"wert":"0","titel":"Bis 10 Mio. €","schlicht":true},{"wert":"1","titel":"Über 10 bis 43 Mio. €","schlicht":true},{"wert":"2","titel":"Über 43 Mio. €","schlicht":true}]},{"name":"liefer","frage":"Arbeiten Sie als Dienstleister oder Zulieferer für Unternehmen, die betroffen sein könnten?","optionen":[{"wert":"ja","titel":"Ja","schlicht":true},{"wert":"nein","titel":"Nein","schlicht":true}]}],"ergebnisse":{"sonderfall":{"titel":"Sehr wahrscheinlich betroffen.","text":"Betreiber kritischer Anlagen, qualifizierte Vertrauensdiensteanbieter, Top-Level-Domain-Registries und DNS-Diensteanbieter gelten unabhängig von der Größe als besonders wichtige Einrichtung, sonstige Vertrauensdiensteanbieter als wichtige Einrichtung. Bei Anbietern öffentlicher Telekommunikationsnetze oder -dienste hängt die Einstufung von der Größe ab (§ 28 BSIG). Prüfen Sie Registrierung und Pflichten umgehend."},"unsicher":{"titel":"Eine Einzelfallprüfung ist sinnvoll.","text":"Ob Ihr Unternehmen einem erfassten Sektor zuzuordnen ist, hängt von der konkreten Tätigkeit ab."},"besondersWichtig":{"titel":"Wahrscheinlich „besonders wichtige Einrichtung“.","text":"Sektor und Größe sprechen für die höchste Kategorie. Es gelten umfassende Pflichten zu Risikomanagement, Meldungen und Registrierung beim BSI."},"wichtig":{"titel":"Wahrscheinlich „wichtige Einrichtung“.","text":"Ihr Unternehmen erreicht in einem erfassten Sektor die Schwellenwerte. Registrierung, Risikomanagement und Meldepflichten sind sehr wahrscheinlich Pflicht."},"keinSektor":{"titel":"Wahrscheinlich nicht direkt betroffen.","text":"Nach Ihren Angaben fällt Ihr Unternehmen nicht unter die erfassten Sektoren. Prüfen Sie dennoch, ob einzelne Geschäftsbereiche anders zu bewerten sind."},"unterSchwelle":{"titel":"Wahrscheinlich nicht direkt betroffen.","text":"Ihr Unternehmen liegt nach Ihren Angaben unter den allgemeinen Schwellenwerten. Gehört es zu einer Unternehmensgruppe, zählen Beschäftigte, Umsatz und Bilanzsumme von Partner- oder verbundenen Unternehmen grundsätzlich mit. Das gilt nicht, wenn Ihre IT-Systeme und -Prozesse von diesen Unternehmen unabhängig sind (§ 28 Abs. 4 BSIG). Gute Informationssicherheit lohnt sich trotzdem – nicht zuletzt für Versicherung und Kunden."}},"zulieferer":"Als Zulieferer oder Dienstleister betroffener Unternehmen werden Sie die Anforderungen sehr wahrscheinlich über Verträge und Lieferantenbewertungen zu spüren bekommen. Ein nachweisbares Sicherheitsniveau wird damit zum Wettbewerbsvorteil.","hinweis":"Dieser Check ist eine vereinfachte, unverbindliche Orientierung auf Basis der allgemeinen Schwellenwerte und ersetzt keine Einzelfallprüfung oder Rechtsberatung. Sonderregeln, etwa für Konzernverbünde, vernachlässigbare Geschäftstätigkeiten oder einzelne Einrichtungsarten, sind nicht abgebildet.","quellen":[{"titel":"§ 28 BSIG – Besonders wichtige Einrichtungen und wichtige Einrichtungen","url":"https://www.gesetze-im-internet.de/bsig_2025/__28.html"},{"titel":"§ 29 BSIG – Einrichtungen der Bundesverwaltung","url":"https://www.gesetze-im-internet.de/bsig_2025/__29.html"},{"titel":"Anlagen 1 und 2 zum BSIG – Sektoren","url":"https://www.gesetze-im-internet.de/bsig_2025/"},{"titel":"Empfehlung 2003/361/EG – Definition der KMU","url":"https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32003H0361"}]};
+const form = document.getElementById('nis2');
+const box = document.getElementById('nis2-result');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const r = auswerten(Object.fromEntries(FRAGEN.map((k) => [k, String(d.get(k) ?? '')])));
+  document.getElementById('nis2-missing').hidden = !!r;
+  if (!r) return;
+  const erg = DATEN.ergebnisse[r.ergebnis];
+  document.getElementById('nis2-title').textContent = erg.titel;
+  document.getElementById('nis2-text').textContent = erg.text;
+  document.getElementById('nis2-supply').hidden = !r.zulieferer;
+  box.hidden = false;
+  document.getElementById('nis2-title').focus({ preventScroll: true });
+  box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
+</script>
+</body>
+</html>

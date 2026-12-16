@@ -1,0 +1,21 @@
+# Offene Werkzeuge von buxtenet.de
+
+Selbsttests und Daten, die auf [buxtenet.de](https://www.buxtenet.de/) gepflegt werden, als eigenständige Pakete zum freien Gebrauch. Alle Werkzeuge laufen vollständig im Browser: ohne Server, ohne Cookies, ohne Tracking und ohne externe Skripte.
+
+| Werkzeug | Worum es geht | Gepflegte Fassung |
+|---|---|---|
+| [NIS2-Check](nis2-check/) | Sechs Fragen zur ersten Einschätzung, ob ein Unternehmen unter das NIS2-Umsetzungsgesetz (BSI-Gesetz) fällt. | [buxtenet.de](https://www.buxtenet.de/wissen/nis2-check/) |
+
+Jeder Ordner enthält eine eigenständige `index.html`, die Daten als JSON, eine Beschreibung (`README.md`) und die Lizenz.
+
+## Lizenz
+
+Code unter MIT-Lizenz, Inhalte unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Bitte nennen Sie bei Weitergabe die Quelle: „Buxtenet Systemhaus, buxtenet.de“. Einzelheiten stehen in der `LICENSE` des jeweiligen Ordners.
+
+## Hinweis
+
+Die Werkzeuge geben eine vereinfachte, unverbindliche Orientierung. Sie ersetzen keine Einzelfallprüfung und keine Rechtsberatung.
+
+## Wie dieses Repository entsteht
+
+Der Inhalt wird automatisch aus der gepflegten Fassung auf buxtenet.de erzeugt und hierher übertragen. Änderungen direkt in diesem Repository werden beim nächsten Abgleich überschrieben. Fehler oder Vorschläge gerne per E-Mail an kontakt@buxtenet.de.
