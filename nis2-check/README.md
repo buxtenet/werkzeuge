@@ -31,7 +31,7 @@ Bei Weitergabe oder Einbindung nennen Sie bitte die Quelle, etwa so: „NIS2-Che
 
 ## Zitieren
 
-Dieses Werkzeug gehört zu den offenen Werkzeugen von buxtenet.de. Sie sind bei Zenodo dauerhaft archiviert und zitierfähig: https://doi.org/10.5281/zenodo.25282489
+Dieses Werkzeug gehört zu den offenen Werkzeugen von buxtenet.de. Jede Monatsversion ist bei Zenodo dauerhaft archiviert und zitierfähig: https://doi.org/10.5281/zenodo.25282489
 
 ## Rückmeldungen
 
