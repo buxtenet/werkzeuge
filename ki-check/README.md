@@ -39,7 +39,7 @@ Bei Weitergabe oder Einbindung nennen Sie bitte die Quelle, etwa so: „KI-Reife
 
 ## Zitieren
 
-Dieses Werkzeug gehört zu den offenen Werkzeugen von buxtenet.de. Jede Monatsversion ist bei Zenodo dauerhaft archiviert und zitierfähig: https://doi.org/10.5281/zenodo.25282489
+Dieses Werkzeug gehört zu den offenen Werkzeugen von buxtenet.de. Jede Monatsversion ist bei Zenodo dauerhaft archiviert und unter einer gemeinsamen DOI für alle vier Werkzeuge zitierfähig: https://doi.org/10.5281/zenodo.25282489
 
 ## Rückmeldungen
 
