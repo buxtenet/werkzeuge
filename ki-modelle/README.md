@@ -4,7 +4,7 @@ Offene KI-Modelle, die ein Unternehmen herunterladen und selbst betreiben darf: 
 
 Gepflegte Fassung: https://www.buxtenet.de/wissen/ki-modelle/
 
-## Stand der Daten: 16.12.2026
+## Stand der Daten: 23.12.2026
 
 Auf buxtenet.de werden die Angaben regelmäßig auf neue Versionen, geänderte Lizenzen und neue Modelle geprüft. Dieses Paket gibt den Stand des letzten Abgleichs wieder.
 
