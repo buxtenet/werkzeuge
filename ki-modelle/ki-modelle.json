@@ -1,5 +1,5 @@
 {
-  "stand": "2026-12-23",
+  "stand": "2026-12-30",
   "klassen": [
     {
       "id": "arbeitsplatz",
@@ -51,7 +51,7 @@
           "url": "https://ai.google.dev/gemma/docs/core/model_card_4"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "gpt-oss-20b",
@@ -81,7 +81,7 @@
           "url": "https://openai.com/index/gpt-oss-model-card"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "qwen-4-35b-a3b",
@@ -111,7 +111,7 @@
           "url": "https://huggingface.co/blog/qwen4"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "gpt-oss-120b",
@@ -137,7 +137,7 @@
           "url": "https://huggingface.co/openai/gpt-oss-120b"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "mistral-small-4",
@@ -171,7 +171,7 @@
           "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "apertus-70b",
@@ -201,7 +201,7 @@
           "url": "https://www.cscs.ch/science/computer-science-hpc/2026/apertus-15-building-the-next-generation-of-open-ai-infrastructure"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "glm-5-3-flash",
@@ -227,7 +227,7 @@
           "url": "https://huggingface.co/zai-org/GLM-5.3-Flash"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "deepseek-v4-1-flash",
@@ -261,41 +261,41 @@
           "url": "https://arxiv.org/html/2609.19969v1"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
-      "id": "glm-5-3",
-      "name": "GLM-5.3",
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
       "anbieter": "Z.ai",
       "sitz": "China",
-      "veroeffentlicht": "2026-08",
-      "parameter": "753 Mrd. (rund 40 Mrd. aktiv)",
-      "parameterMrd": 753,
-      "bedarfGb": 414,
+      "veroeffentlicht": "2026-12",
+      "parameter": "754 Mrd.",
+      "parameterMrd": 754,
+      "bedarfGb": 415,
       "bedarfBasis": "berechnet, 4 Bit",
       "eingabe": "Text",
       "deutsch": "nicht ausdrücklich genannt",
       "deutschHinweis": "",
-      "lizenz": "GLM-5.3 License",
+      "lizenz": "GLM-5.4 License",
       "lizenzArt": "auflagen",
-      "lizenzHinweis": "Eigene Lizenz. Sehr große Hosting-Anbieter brauchen eine Sicherheitsprüfung durch Z.ai; für eigene Nutzung keine Einschränkung genannt.",
-      "staerken": "Programmieren, lange Aufgaben",
-      "download": "https://huggingface.co/zai-org/GLM-5.3",
+      "lizenzHinweis": "Eigene Lizenz nach Art der MIT-Lizenz. Wer Dritten das Modell als Dienst anbietet und im Konzern mehr als 1 Mrd. US-Dollar Umsatz in zwölf Monaten erzielt, braucht vorher eine Sicherheitsprüfung durch Z.ai; für eigene Nutzung keine Einschränkung genannt.",
+      "staerken": "Programmieren",
+      "download": "https://huggingface.co/zai-org/GLM-5.4",
       "quellen": [
         {
-          "titel": "Z.ai: GLM-5.3 auf Hugging Face",
-          "url": "https://huggingface.co/zai-org/GLM-5.3"
+          "titel": "Z.ai: GLM-5.4 auf Hugging Face (754 Mrd. Parameter, Text)",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
         },
         {
-          "titel": "NVIDIA: Modellkarte GLM-5.3 (Parameter, Lizenz)",
-          "url": "https://docs.api.nvidia.com/nim/reference/z-ai-glm-5-3"
+          "titel": "Z.ai: Lizenz GLM-5.4",
+          "url": "https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE"
         },
         {
-          "titel": "The New Stack: GLM-5.3 und die neue Lizenz (ergänzend)",
-          "url": "https://thenewstack.io/zai-glm-weights-license/"
+          "titel": "cellcog: Gewichte seit 23.12.2026 veröffentlicht (ergänzend)",
+          "url": "https://cellcog.ai/blog/glm-5-4/"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "mistral-large-4",
@@ -337,7 +337,7 @@
           "url": "https://sysart.consulting/insights/best-open-weight-llms-2026/"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "amazon-ergo",
@@ -368,7 +368,7 @@
           "url": "https://www.airealist.ai/p/amazon-ergo-license-bedrock-clause"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "muse-spark-open",
@@ -402,7 +402,7 @@
           "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "kimi-k3-1-pro",
@@ -436,7 +436,7 @@
           "url": "https://simonwillison.net/2026/jul/27/kimi-k3"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     }
   ],
   "spezialAufgaben": [
@@ -489,7 +489,7 @@
           "url": "https://raw.githubusercontent.com/openai/whisper/main/model-card.md"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "voxtral-mini-realtime",
@@ -518,7 +518,7 @@
           "url": "https://arxiv.org/abs/2602.11298"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "cohere-transcribe-2",
@@ -547,7 +547,7 @@
           "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "paddleocr-vl",
@@ -576,7 +576,7 @@
           "url": "https://huggingface.co/papers/2606.03264"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "bge-m3",
@@ -601,7 +601,7 @@
           "url": "https://huggingface.co/BAAI/bge-m3"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "qwen3-embedding",
@@ -630,7 +630,7 @@
           "url": "https://arxiv.org/abs/2506.05176"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "translategemma",
@@ -659,7 +659,7 @@
           "url": "https://huggingface.co/google/translategemma-27b-it"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     },
     {
       "id": "eurollm-22b",
@@ -688,7 +688,7 @@
           "url": "https://osai-index.eu/model/eurollm"
         }
       ],
-      "geprueft": "2026-12-23"
+      "geprueft": "2026-12-30"
     }
   ]
 }
